@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Akshay Kalapgar Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "coral": {
+        "role": "primary",
+        "displayName": "Bill Coral",
+        "canonical": "#f2583e",
+        "tonalRamp": [
+          "#3a0f06",
+          "#6b1a0b",
+          "#96260f",
+          "#b5341d",
+          "#f2583e",
+          "#ff7d66",
+          "#ff9c89",
+          "#ffe1da"
+        ],
+        "dark": "#f2583e"
+      },
+      "on-coral": {
+        "role": "primary",
+        "displayName": "Field Ink",
+        "canonical": "#16100e",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#16100e"
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Coral Text",
+        "canonical": "#b5341d",
+        "tonalRamp": [
+          "#3a0f06",
+          "#6b1a0b",
+          "#96260f",
+          "#b5341d",
+          "#f2583e",
+          "#ff7d66",
+          "#ff9c89",
+          "#ffe1da"
+        ],
+        "dark": "#ff7d66"
+      },
+      "signal-bright": {
+        "role": "primary",
+        "displayName": "Coral Text Strong",
+        "canonical": "#96260f",
+        "tonalRamp": [
+          "#3a0f06",
+          "#6b1a0b",
+          "#96260f",
+          "#b5341d",
+          "#f2583e",
+          "#ff7d66",
+          "#ff9c89",
+          "#ffe1da"
+        ],
+        "dark": "#ff9c89"
+      },
+      "signal-dim": {
+        "role": "primary",
+        "displayName": "Coral Wash (defined, unused on the home route)",
+        "canonical": "rgba(242, 88, 62, 0.14)",
+        "tonalRamp": [
+          "#3a0f06",
+          "#6b1a0b",
+          "#96260f",
+          "#b5341d",
+          "#f2583e",
+          "#ff7d66",
+          "#ff9c89",
+          "#ffe1da"
+        ],
+        "dark": "rgba(242, 88, 62, 0.2)"
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Status Blue",
+        "canonical": "#1b52b8",
+        "tonalRamp": [
+          "#0a1f4a",
+          "#123a85",
+          "#1b52b8",
+          "#3d73d9",
+          "#6b97ee",
+          "#8fb4ff",
+          "#c0d5ff",
+          "#e8f0ff"
+        ],
+        "dark": "#8fb4ff"
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Status Ochre",
+        "canonical": "#7a4f00",
+        "tonalRamp": [
+          "#2e1e00",
+          "#553700",
+          "#7a4f00",
+          "#a67010",
+          "#cf9838",
+          "#f0c062",
+          "#f7dca0",
+          "#fdf3dc"
+        ],
+        "dark": "#f0c062"
+      },
+      "live": {
+        "role": "secondary",
+        "displayName": "Status Green",
+        "canonical": "#1c7033",
+        "tonalRamp": [
+          "#0a2a13",
+          "#134d23",
+          "#1c7033",
+          "#2c9648",
+          "#45b862",
+          "#5fd47e",
+          "#a3e8b5",
+          "#e3f8e8"
+        ],
+        "dark": "#5fd47e"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f3f4f2",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#141110"
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#1e1a18"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16100e",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#f3f4f2"
+      },
+      "ink-dim": {
+        "role": "neutral",
+        "displayName": "Ink Dim",
+        "canonical": "#4d4541",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#c4bdb8"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#665d58",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#9a928d"
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Ink Band",
+        "canonical": "#16100e",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#241f1c"
+      },
+      "band-ink": {
+        "role": "neutral",
+        "displayName": "Band Ink",
+        "canonical": "#f3f4f2",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#f3f4f2"
+      },
+      "band-dim": {
+        "role": "neutral",
+        "displayName": "Band Dim",
+        "canonical": "#bdb6b1",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#bdb6b1"
+      },
+      "band-line": {
+        "role": "neutral",
+        "displayName": "Band Rule",
+        "canonical": "#4a4340",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "#4a4340"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(22, 16, 14, 0.16)",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "rgba(243, 244, 242, 0.16)"
+      },
+      "line-bright": {
+        "role": "neutral",
+        "displayName": "Working Rule",
+        "canonical": "rgba(22, 16, 14, 0.34)",
+        "tonalRamp": [
+          "#16100e",
+          "#2b2421",
+          "#4d4541",
+          "#665d58",
+          "#9a928d",
+          "#bdb6b1",
+          "#dcd8d4",
+          "#f3f4f2"
+        ],
+        "dark": "rgba(243, 244, 242, 0.34)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section titles and running-order numerals in condensed caps; the hero name uses the same voice at min(13.4vw, 19.5svh)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Entity names inside a band: companies, app names, the Mission heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Item titles at normal width: contributions, case studies, projects, credentials."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "First paragraph of a band and the hero role sentence."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, capped at 58 to 72ch, with tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, locations, tech lines, status values and nav items; no text-transform, tracking 0 to 0.04em."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-house",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing: name wipe, phone menu sheet, disclosure panels."
+      },
+      {
+        "name": "wipe-up",
+        "value": "clip-path inset(100% 0 0 0) to inset(-10% 0 -10% 0), translateY(0.12em) to none, 520ms, second line delayed 90ms",
+        "purpose": "The hero name's entrance, once on load."
+      },
+      {
+        "name": "sheet-wipe",
+        "value": "clip-path inset(0 0 100% 0) to inset(0), 300ms",
+        "purpose": "The phone menu sheet wiping down."
+      },
+      {
+        "name": "disclosure",
+        "value": "grid-template-rows 0fr to 1fr, 300ms",
+        "purpose": "Experience detail panels opening."
+      },
+      {
+        "name": "rule-draw",
+        "value": "scaleX(0) to scaleX(1), linear, animation-timeline: view(), range entry 0% to entry 60%",
+        "purpose": "Section rules drawing in from the left where scroll-driven animation is supported."
+      },
+      {
+        "name": "hard-cut",
+        "value": "no transition",
+        "purpose": "Every hover, focus and current-state colour inversion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The primary action on paper: an ink block that cuts to coral on hover or focus.",
+      "html": "<a class=\"ds-btn ds-btn-solid\" href=\"#\">See my agent work</a>",
+      "css": ".ds-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 0.5rem; border: 2px solid var(--ink); border-radius: 2px; padding: 0.65rem 1.4rem; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: transparent; } .ds-btn-solid { background: var(--ink); color: var(--bg); } .ds-btn-solid:hover, .ds-btn-solid:focus-visible { background: var(--coral); border-color: var(--coral); color: var(--on-coral); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The ruled secondary action: inverts to an ink block on hover or focus.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Résumé</a>",
+      "css": ".ds-btn-outline { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 0.5rem; border: 2px solid var(--ink); border-radius: 2px; padding: 0.65rem 1.4rem; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: transparent; } .ds-btn-outline:hover, .ds-btn-outline:focus-visible { background: var(--ink); color: var(--bg); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Buttons on the Coral Field",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Both buttons as they sit on coral: field ink in both themes.",
+      "html": "<div class=\"ds-field-coral\"><a class=\"ds-fc-btn ds-fc-solid\" href=\"#\">See my agent work</a><a class=\"ds-fc-btn\" href=\"#\">Résumé</a></div>",
+      "css": ".ds-field-coral { display: flex; flex-wrap: wrap; gap: 0.75rem; background: var(--coral); padding: 1.5rem; } .ds-fc-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 0.5rem; border: 2px solid var(--ink); border-radius: 2px; padding: 0.65rem 1.4rem; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; border-color: var(--on-coral); color: var(--on-coral); background: transparent; } .ds-fc-btn:hover, .ds-fc-btn:focus-visible { background: var(--on-coral); color: var(--coral); } .ds-fc-solid { background: var(--on-coral); color: #f3f4f2; } .ds-fc-solid:hover, .ds-fc-solid:focus-visible { background: #f3f4f2; border-color: #f3f4f2; color: var(--on-coral); } .ds-fc-btn:focus-visible { outline: 3px solid var(--on-coral); outline-offset: 3px; }"
+    },
+    {
+      "name": "Running-Order Row",
+      "kind": "nav",
+      "refersTo": "bill-row",
+      "description": "The signature: a numbered row on the ink band that inverts to coral as one hard cut.",
+      "html": "<div class=\"ds-bill\"><a class=\"ds-bill-row\" href=\"#\"><span class=\"ds-bill-n\">01</span><span>About</span><span class=\"ds-bill-d\">Who I am</span></a><a class=\"ds-bill-row\" href=\"#\"><span class=\"ds-bill-n\">02</span><span>Experience</span><span class=\"ds-bill-d\">Where I worked</span></a></div>",
+      "css": ".ds-bill { background: var(--band); padding: 1.25rem 1.25rem 1.75rem; } .ds-bill-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.5rem; border-top: 1px solid var(--band-line); padding: 0.8rem 0.5rem 0.75rem; margin-inline: -0.5rem; font-weight: 600; color: var(--band-ink); text-decoration: none; font-variant-numeric: tabular-nums; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; } .ds-bill-n { color: var(--coral); font-weight: 700; } .ds-bill-d { color: var(--band-dim); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.02em; } .ds-bill-row:hover, .ds-bill-row:focus-visible { background: var(--coral); color: var(--on-coral); outline: none; } .ds-bill-row:hover .ds-bill-n, .ds-bill-row:hover .ds-bill-d, .ds-bill-row:focus-visible .ds-bill-n, .ds-bill-row:focus-visible .ds-bill-d { color: var(--on-coral); }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "description": "A 3px rule, the two-digit numeral in coral and the title in display caps, with an annotation at the far edge.",
+      "html": "<div class=\"ds-sec\"><div class=\"ds-sec-rule\"></div><div class=\"ds-sec-line\"><span class=\"ds-sec-n\">02</span><h2 class=\"ds-sec-t\">Experience</h2><p class=\"ds-sec-a\">Where I worked</p></div></div>",
+      "css": ".ds-sec { color: var(--ink); } .ds-sec-rule { height: 3px; background: currentColor; } .ds-sec-line { margin-top: 1.25rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 1.75rem; } .ds-sec-n, .ds-sec-t { margin: 0; font-size: clamp(2.5rem, 6.2vw, 5.25rem); font-family: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.012em; } .ds-sec-n { color: var(--coral); } .ds-sec-a { margin: 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Ruled Ledger Row",
+      "kind": "custom",
+      "refersTo": "rule-row",
+      "description": "The default list container: a hairline-ruled row whose hover variant inverts to coral.",
+      "html": "<article class=\"ds-row\" tabindex=\"0\"><p class=\"ds-row-n\">01</p><div><h3 class=\"ds-row-t\">Project name</h3><p class=\"ds-row-m\">Organisation</p></div><div><p class=\"ds-row-b\">What was built, stated plainly in a sentence or two.</p><p class=\"ds-row-m\">TypeScript / Python / MCP</p></div></article>",
+      "css": ".ds-row { display: grid; grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1.6fr); column-gap: 2.25rem; padding: 1.75rem 0.75rem; border-top: 1px solid var(--line-bright); border-bottom: 1px solid var(--line-bright); color: var(--ink); font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; } .ds-row p, .ds-row h3 { margin: 0; } .ds-row-n { font-size: 2.25rem; color: var(--coral); font-family: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.012em; } .ds-row-t { font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; } .ds-row-b { color: var(--ink-dim); font-size: 1.0625rem; line-height: 1.55; } .ds-row-m { margin-top: 0.5rem !important; font-size: 0.9375rem; font-weight: 600; color: var(--ink-faint); } .ds-row:hover, .ds-row:focus-within, .ds-row:focus-visible { background: var(--coral); color: var(--on-coral); } .ds-row:hover *, .ds-row:focus-within *, .ds-row:focus-visible * { color: var(--on-coral); } .ds-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "A square outlined chip that states an app's status in words; colour only reinforces it.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip ds-chip-live\">On the App Store</li><li class=\"ds-chip ds-chip-beta\">Beta</li><li class=\"ds-chip ds-chip-review\">In review</li><li class=\"ds-chip ds-chip-dev\">In development</li><li class=\"ds-chip ds-chip-concept\">Concept</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; } .ds-chip { border: 1px solid currentColor; padding: 2px 8px; font-size: 0.875rem; font-weight: 700; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; } .ds-chip-live { color: var(--live); } .ds-chip-beta { color: var(--signal); } .ds-chip-review { color: var(--ochre); } .ds-chip-dev { color: var(--blue); } .ds-chip-concept { color: var(--ink-dim); }"
+    },
+    {
+      "name": "Nav Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "The slim ruled bar that appears once the hero's running order has scrolled away; the active item carries a 3px coral marker.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\">Akshay Kalapgar</a><nav class=\"ds-nav-links\"><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"true\">Experience</a><a class=\"ds-nav-link\" href=\"#\">Projects</a></nav><a class=\"ds-nav-cta\" href=\"#\">Résumé</a></header>",
+      "css": ".ds-nav { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 1.25rem; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--ink); font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; } .ds-nav-name { font-size: 1.5rem; color: var(--ink); text-decoration: none; font-family: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.012em; line-height: 1; } .ds-nav-links { display: flex; align-self: stretch; align-items: stretch; gap: 1.75rem; } .ds-nav-link { display: inline-flex; align-items: center; border-bottom: 3px solid transparent; padding-top: 3px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-dim); text-decoration: none; } .ds-nav-link:hover, .ds-nav-link:focus-visible { border-color: var(--ink); color: var(--ink); } .ds-nav-link-active, .ds-nav-link-active:hover { border-color: var(--coral); color: var(--ink); } .ds-nav-cta { font-size: 0.9375rem; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-nav-cta:hover, .ds-nav-cta:focus-visible { text-decoration-thickness: 4px; } .ds-nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Metric Cell",
+      "kind": "custom",
+      "description": "A career figure in display caps over its label, in a grid hung from a 3px ink rule.",
+      "html": "<dl class=\"ds-metrics\"><div class=\"ds-metric\"><dd class=\"ds-metric-v\">100K+</dd><dt class=\"ds-metric-l\">Users in production</dt></div><div class=\"ds-metric\"><dd class=\"ds-metric-v\">1,180+</dd><dt class=\"ds-metric-l\">Open-source commits</dt></div></dl>",
+      "css": ".ds-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 3px solid var(--ink); color: var(--ink); font-variant-numeric: tabular-nums; } .ds-metric { display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--line-bright); padding: 1.5rem 1rem 1.5rem 0; } .ds-metric-v { margin: 0; font-size: clamp(3rem, 5.4vw, 4.75rem); font-family: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.012em; } .ds-metric-l { font-size: 0.9375rem; font-weight: 600; color: var(--ink-dim); font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Inline Link",
+      "kind": "custom",
+      "description": "A solid coral underline that thickens from 2px to 4px on hover and focus.",
+      "html": "<a class=\"ds-link\" href=\"#\">Verify</a>",
+      "css": ".ds-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.2em; font-family: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif; } .ds-link:hover, .ds-link:focus-visible { text-decoration-thickness: 4px; } .ds-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Talk Bill",
+    "overview": "The site is printed like the bill for a headline speaker. One coral field owns whole regions of the page, ink and a cool paper white do everything else, and the name stands at poster scale beside a full-height portrait. Below the bill's face, each section is a full-width band that hangs from a heavy rule and announces its place in the running order with a two-digit numeral in the same condensed caps as its title.\n\nThe system is flat poster ink. The stylesheet contains no gradient, no blur and no box-shadow; depth is never simulated. Structure comes from three band tones (paper, coral, ink) and from hairline-ruled rows, so content sits in listings and columns divided by rules instead of in floating containers. Interaction is a hard cut: a row, a column or a button swaps its colours in one frame with no transition.\n\nLight and dark both ship and follow the system setting. The coral field and the ink that sits on it are identical in both themes; only the paper ground, the body inks and the functional status colours change.",
+    "keyCharacteristics": [
+      "One coral field (`coral`) that owns regions, never a tint or a decoration.",
+      "A single type family, Archivo, with the width axis: 62% width at weight 900 in caps for display, normal width for everything else.",
+      "Three band tones: paper, coral, ink. Sections alternate tone at full width.",
+      "Hairline-ruled rows and columns instead of cards; a 3px rule heads every section.",
+      "Hover and focus invert to coral as one hard cut.",
+      "Tabular figures everywhere; numerals are part of the poster voice."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "Coral is a region, not an accent sprinkle. It appears as a full band, a full block or a full row, or as a 2 to 4px stroke (underline, nav marker, rule). It is never a tint, a glow or a gradient stop.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Ink Rule",
+        "body": "Text on coral is always `on-coral`, in both themes. The one exception is the oversized section numeral and the phone-menu numerals on coral, which use `band-ink` as large display type.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lockstep Rule",
+        "body": "Raw colour values live only in `:root` and its dark block in `app/globals.css`. Components use the semantic utilities (`bg-void`, `text-ink`, `bg-coral`, `bg-band`) and the field classes `on-coral` and `on-band`, which re-point buttons, links and focus rings for the ground they sit on.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "There are exactly two settings of Archivo: 62% width at weight 900 in caps (`.display`), and normal width at 400 to 700. Nothing sits between them, and no second family or monospace face is loaded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums` is set on the body, so every date, count and running-order numeral aligns in its column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ink Rule",
+        "body": "`box-shadow`, `backdrop-filter`, `filter: blur` and gradients are absent from the build. A surface is distinguished by a solid tone change or a rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give coral a whole region (band, block or row) or a 2 to 4px stroke, and set only `on-coral` text on it.",
+      "Do set display type with `.display`: Archivo at 62% width, weight 900, caps, line-height 0.88.",
+      "Do build lists as ruled rows or ruled columns with a 1px `line-bright` rule and a fixed narrow first column.",
+      "Do open every section with the 3px rule, its two-digit numeral and its title on one baseline.",
+      "Do make hover and focus a hard colour inversion with no transition.",
+      "Do wrap content on coral in `on-coral` and on the ink band in `on-band` so buttons, links and focus rings re-point.",
+      "Do state a status in words first and let its colour reinforce it.",
+      "Do keep text at or above AA contrast in both themes and honour `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't add `box-shadow`, blur, translucency or gradients to any surface.",
+      "Don't round interface corners beyond 2px; only a depicted phone screen and app icon keep their own corners.",
+      "Don't tint coral, lower its opacity for fills, or use it as small body text on paper (use `signal`).",
+      "Don't load a second typeface or a monospace face, or set display caps at normal width.",
+      "Don't float, tilt or pointer-follow anything; the world moves only by cuts and straight wipes.",
+      "Don't put raw hex values in components, with one exception already in the stylesheet: the paper white used for solid buttons on coral."
+    ]
+  }
+}
