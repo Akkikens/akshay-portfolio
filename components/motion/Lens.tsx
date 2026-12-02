@@ -64,7 +64,7 @@ type LensProps = {
 
 /**
  * A picture with its print twin underneath. A round lens follows the pointer
- * across the picture and shows the twin through a clip-path circle; a coral
+ * across the picture and shows the twin through a clip-path circle; a accent
  * ring marks its edge. Everything moves on motion values, so pointer moves
  * never re-render React. Touch drags the lens under the finger.
  */
@@ -325,7 +325,7 @@ export default function Lens({
       <motion.span
         aria-hidden="true"
         style={{ width: size, height: size, x: ringX, y: ringY, scale: ringScale }}
-        className="pointer-events-none absolute left-0 top-0 rounded-full border-2 border-coral"
+        className="pointer-events-none absolute left-0 top-0 rounded-full border-2 border-accent"
       />
     </div>
   );

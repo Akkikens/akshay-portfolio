@@ -23,8 +23,8 @@ export const site = {
   /** Random IndexNow key; the matching file is public/<key>.txt. */
   indexNowKey: "0c929924cfbeb3ef9338c2ae3dadce00",
   resume: "/resume.pdf",
-  themeColor: "#f2583e",
-  themeColorDark: "#f2583e",
+  themeColor: "#ffffff",
+  themeColorDark: "#0b0c0e",
 } as const;
 
 /**

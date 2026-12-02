@@ -68,7 +68,7 @@ export default function AgentScene({ labels, companion }: { labels: string[]; co
         const begin = -(i >= orbits.length ? o.dur / 2 : 0) - i * 0.9;
         return (
           <g key={label}>
-            <circle r="5" className="fill-band-ink stroke-coral" strokeWidth="2.5" />
+            <circle r="5" className="fill-band-ink stroke-accent" strokeWidth="2.5" />
             <text
               x="10"
               y="4"
@@ -103,7 +103,7 @@ export default function AgentScene({ labels, companion }: { labels: string[]; co
             />
           </circle>
         ))}
-        <circle r="9" className="fill-coral stroke-band-ink" strokeWidth="2.5" />
+        <circle r="9" className="fill-accent stroke-band-ink" strokeWidth="2.5" />
         <text
           x="-6"
           y="30"

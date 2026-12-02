@@ -8,7 +8,7 @@
  * list markers and focus rings on the band. No gradients, no blur, no shadows.
  *
  * Component code uses the semantic utilities below (bg-void, text-ink,
- * border-coral, bg-band …); raw values live only in :root and the dark block
+ * border-accent, bg-band …); raw values live only in :root and the dark block
  * so both themes stay in lockstep.
  */
 :root {
@@ -19,11 +19,11 @@
   --ink: #0d0e10;
   --ink-dim: #43474e; /* 9.4:1 on the ground */
   --ink-faint: #5d626b; /* 6.2:1 on the ground */
-  --coral: #f2583e; /* the mark. Ink on it 5.8:1 */
-  --on-coral: #0d0e10;
-  --signal: #b5341d; /* coral as text on white, 5.9:1 */
-  --signal-bright: #96260f;
-  --signal-dim: rgba(242, 88, 62, 0.14);
+  --accent: #2f5cff; /* the mark: a cobalt taken from the suit in the portrait. White on it 5.4:1 */
+  --on-accent: #ffffff;
+  --signal: #1f47d6; /* accent as text on white, 7.1:1 */
+  --signal-bright: #1638b0;
+  --signal-dim: rgba(47, 92, 255, 0.12);
   --band: #0d0e10; /* the inverse band */
   --band-ink: #ffffff;
   --band-dim: #b9bdc4;
@@ -43,9 +43,9 @@
     --ink: #ffffff;
     --ink-dim: #c3c7cd;
     --ink-faint: #949aa3; /* 6.9:1 on the ground */
-    --signal: #ff7d66; /* coral as text on ink, 7.4:1 */
-    --signal-bright: #ff9c89;
-    --signal-dim: rgba(242, 88, 62, 0.2);
+    --signal: #8fb0ff; /* accent as text on ink, 9:1 */
+    --signal-bright: #b4caff;
+    --signal-dim: rgba(47, 92, 255, 0.2);
     --band: #1a1c20;
     --band-ink: #ffffff;
     --band-dim: #b9bdc4;
@@ -65,8 +65,8 @@
   --ink: #ffffff;
   --ink-dim: #c3c7cd;
   --ink-faint: #949aa3;
-  --signal: #ff7d66;
-  --signal-bright: #ff9c89;
+  --signal: #8fb0ff;
+  --signal-bright: #b4caff;
   --blue: #8fb4ff;
   --ochre: #f0c062;
   --live: #5fd47e;
@@ -82,12 +82,12 @@
   --color-ink: var(--ink);
   --color-ink-dim: var(--ink-dim);
   --color-ink-faint: var(--ink-faint);
-  --color-coral: var(--coral);
-  --color-on-coral: var(--on-coral);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-signal: var(--signal);
   --color-signal-bright: var(--signal-bright);
   --color-signal-dim: var(--signal-dim);
-  --color-on-signal: var(--on-coral);
+  --color-on-signal: var(--on-accent);
   --color-band: var(--band);
   --color-band-ink: var(--band-ink);
   --color-band-dim: var(--band-dim);
@@ -132,12 +132,12 @@ body {
   text-rendering: optimizeLegibility;
   /* No tabular-nums: Schibsted's tnum feature also widens the period and
      comma to figure width, which opens gaps in running text ("Next .js"). */
-  caret-color: var(--coral);
+  caret-color: var(--accent);
 }
 
 ::selection {
-  background: var(--coral);
-  color: var(--on-coral);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -145,7 +145,7 @@ body {
   outline-offset: 3px;
 }
 .on-band :focus-visible {
-  outline-color: var(--coral);
+  outline-color: var(--accent);
 }
 
 a, button, [role="button"] { cursor: pointer; }
@@ -219,14 +219,14 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ----------------------------- Links ----------------------------- */
 
-/* Inline link: a hairline coral underline at rest, so links stay
-   identifiable in prose; on hover a 2px coral stroke draws in from the
+/* Inline link: a hairline accent underline at rest, so links stay
+   identifiable in prose; on hover a 2px accent stroke draws in from the
    left over it (SPEC §11.1). Drawn as a background so it can sweep. */
 .link-sweep {
   text-decoration: none;
   background-image:
-    linear-gradient(var(--coral), var(--coral)),
-    linear-gradient(var(--coral), var(--coral));
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent));
   background-repeat: no-repeat;
   background-position:
     0 100%,
@@ -275,11 +275,11 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .btn:active { transform: translateY(1px); }
 
-/* The primary: the only coral fill on the page, never larger than a button. */
+/* The primary: the only accent fill on the page, never larger than a button. */
 .btn--solid {
-  background: var(--coral);
-  border-color: var(--coral);
-  color: var(--on-coral);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 .btn--solid:hover {
   background: var(--ink);
@@ -302,9 +302,9 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--band);
 }
 .on-band .btn--solid {
-  background: var(--coral);
-  border-color: var(--coral);
-  color: var(--on-coral);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 .on-band .btn--solid:hover {
   background: var(--band-ink);
@@ -415,7 +415,7 @@ h1, h2, h3 { text-wrap: balance; }
 .intro-rise { animation: rise-in 500ms var(--ease-house) calc(var(--i, 0) * 60ms) both; }
 .intro-fade { animation: fade-in 600ms var(--ease-house) both; }
 
-/* The coral scribble under the hero name draws itself once the name is in.
+/* The accent scribble under the hero name draws itself once the name is in.
    The base style is the drawn line, so without motion it is simply there. */
 @keyframes scribble-draw {
   from { stroke-dashoffset: 1; }

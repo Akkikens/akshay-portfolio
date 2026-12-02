@@ -2,7 +2,7 @@ import Section from "@/components/ui/Section";
 import { sectionById, testimonials } from "@/lib/content";
 
 /**
- * Kind words: the first quote as a pull quote at lead size under a coral
+ * Kind words: the first quote as a pull quote at lead size under a accent
  * rule, the rest in a ruled row beneath, each signed with the author's name
  * and role. Static; the words do the work.
  */
@@ -13,7 +13,7 @@ export default function Testimonials() {
   return (
     <Section id={section.id} title={section.title}>
       {first ? (
-        <figure className="entry flex flex-col gap-5 border-t-[3px] border-coral pb-10 pt-6">
+        <figure className="entry flex flex-col gap-5 border-t-[3px] border-accent pb-10 pt-6">
           <blockquote>
             <p className="t-lead">{first.quote}</p>
           </blockquote>

@@ -161,7 +161,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     </p>
                   ))}
                   {section.bullets ? (
-                    <ul className="list-disc space-y-2 pl-5 marker:text-coral">
+                    <ul className="list-disc space-y-2 pl-5 marker:text-accent">
                       {section.bullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}

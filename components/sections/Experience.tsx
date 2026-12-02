@@ -18,7 +18,7 @@ function ToggleMark({ expanded }: { expanded: boolean }) {
 
 function Bullets({ bullets }: { bullets: string[] }) {
   return (
-    <ul className="max-w-[65ch] list-disc space-y-2 pl-5 marker:text-coral">
+    <ul className="max-w-[65ch] list-disc space-y-2 pl-5 marker:text-accent">
       {bullets.map((bullet, i) => (
         <li key={i}>{bullet}</li>
       ))}
@@ -120,7 +120,7 @@ function ExperienceTabs() {
               type="button"
               {...tabProps(i)}
               className={`relative flex min-h-[44px] flex-col items-start py-3 pl-5 pr-3 text-left transition-colors duration-150 before:absolute before:inset-y-0 before:left-0 before:w-0.5 ${
-                isSelected ? "text-ink before:bg-coral" : "text-ink-dim before:bg-line hover:text-ink"
+                isSelected ? "text-ink before:bg-accent" : "text-ink-dim before:bg-line hover:text-ink"
               }`}
             >
               <span className="font-[650] leading-snug">{job.company}</span>

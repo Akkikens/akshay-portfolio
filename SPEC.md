@@ -1,6 +1,6 @@
 # SPEC — Akshay Kalapgar Portfolio v5 "Proof Sheet"
 
-> v5 (2026-12) replaces v4 "The Talk Bill". The coral hero field, the condensed all-caps display
+> v5 (2026-12) replaces v4 "The Talk Bill". The accent hero field, the condensed all-caps display
 > type, the numbered section headers, the running order, the ticker, the pinned hero, the count-up
 > figures and the full-width footer name are all gone; see git history for the v4 spec.
 
@@ -44,12 +44,12 @@ Next.js 16 App Router, static export, React 19, TypeScript strict, Tailwind v4 C
 ## 3. Tokens and type (`app/globals.css`)
 
 Keep the existing neutral tokens exactly as they are on `main` (`void` `#ffffff` / `#0b0c0e`,
-`raised`, `ink`, `ink-dim`, `ink-faint`, `signal`, `coral`, `on-coral`, `band*`, `line`,
+`raised`, `ink`, `ink-dim`, `ink-faint`, `signal`, `accent`, `on-accent`, `band*`, `line`,
 `line-bright`, `blue`, `ochre`, `live`). Light and dark both ship and follow the system setting.
 
-**Coral is now a mark, not a field.** It is used only for: the primary button fill, the lens ring,
+**Accent blue is now a mark, not a field.** It is used only for: the primary button fill, the lens ring,
 the underline on links, the current-item marker in the nav, list markers, and focus rings on dark
-grounds. No coral backgrounds larger than a button. `.on-coral` survives only for the button.
+grounds. No accent backgrounds larger than a button. `.on-accent` survives only for the button.
 
 **Font.** Replace Archivo with **Schibsted Grotesk** via `next/font/google` (variable, weights
 400 to 900, `--font-sans`). One family for everything. Remove the `.display` class and every use
@@ -108,7 +108,7 @@ Behaviour:
   and settles; on `pointerleave` the radius springs back to 0. Drive `--x`, `--y`, `--r` from
   framer-motion motion values with `useMotionTemplate` or by setting CSS variables in a
   `useMotionValueEvent` handler; never set React state per pointer move.
-- A 2px coral ring is drawn at the lens edge (a separate absolutely positioned element moved with
+- A 2px accent ring is drawn at the lens edge (a separate absolutely positioned element moved with
   the same motion values, `pointer-events: none`).
 - Touch and coarse pointers: `pointerdown` + drag moves the lens under the finger
   (`touch-action: pan-y` on the wrapper so vertical scrolling still works); it closes on release.
@@ -121,16 +121,23 @@ Behaviour:
   page load, skipped under reduced motion and cancelled the moment the pointer enters.
 - The wrapper has `cursor: none` while the lens is open on a fine pointer (the ring is the cursor).
 
-A twin is a **thermal rendering** of its source: the picture's brightness mapped through the
-"inferno" ramp (black, violet, coral, yellow), smooth and continuous. The first version used a
-three-colour threshold print, which the owner rejected as blotchy ("hover effect isnt looking
-good ... make sthg flashy underneath"); do not go back to hard thresholds. Light screenshots are
-inverted before mapping, so every twin has a dark ground with glowing highlights. The portrait
-twin is rendered at twice the source's pixel size for smooth gradients; `Lens` registers the two
-by box and object-fit, not by pixel size. Regenerate with ffmpeg:
-`format=gray[,negate],eq=contrast=1.3,format=gbrp,pseudocolor=preset=inferno`.
+**What a twin is (third version).** No orange anywhere: the owner rejected first a three-colour
+threshold print ("hover effect isnt looking good") and then an orange thermal rendering ("i still
+dont like the orange color ... like line w code sthg good get rid of orange"). The accent is now a
+cobalt blue (`#2f5cff`, taken from the suit in the portrait) and the twins are:
 
-Print twins already exist in `public/print/` with the same basenames as their sources:
+- **The portrait, built out of code.** The photo redrawn as this site's own source text (Menlo,
+  9px at twice the photo's pixel size), each character coloured by the photo's brightness on a
+  near-black ground: dark blue-grey through cobalt to white, bold above mid-tone.
+- **Only the portrait has a twin.** The owner asked to "just keep that hover effect on my pic rest
+  get rid of it", so project captures, app screens and the filmstrip are plain pictures. `Lens`
+  renders a plain image when `under` is absent; do not add twins back to them.
+
+`Lens` registers a twin by box and object-fit, not by pixel size. The generator is
+`scripts/make-lens-twins.py` (Python with Pillow; run it with the repo path as its argument). Twins live
+in `public/under/` (renamed from `public/print/` so cached copies of the old ones are not reused).
+
+Print twins already exist in `public/under/` with the same basenames as their sources:
 `portrait-hero`, `devdiagrams`, `screenshot`, `wingline-screen`, `mafia-night-screen`,
 `liftspark-screen`, `spark-studio-screen` (all `.webp`). Add an optional `print` field next to each
 image in `lib/content.ts` (`hero.portrait.print`, `Project.image.print`, `App.screen.print`) and
@@ -151,7 +158,7 @@ Kind words → Apps → Contact → Footer. Same eight registry sections, same o
 
 Always visible. A 64px bar, `void` background, 1px `line` rule beneath once scrolled past 8px.
 Left: the name (h3 weight, links to `#top`). Centre/right on `md+`: the five nav links in `note`
-size at weight 550, `ink-dim`, the current one in `ink` with a 2px coral underline; then the résumé
+size at weight 550, `ink-dim`, the current one in `ink` with a 2px accent underline; then the résumé
 link as a small outline button. Keep the existing scroll-spy logic, the phone menu's focus trap,
 scroll lock, `inert` handling and the always-mounted pattern exactly; restyle the phone menu as a
 `void` sheet with the links at h2 size in sentence case. Drop the scroll-progress line.
@@ -164,7 +171,7 @@ aligned, 64px gap; stacked below `lg` with the portrait second.
 - Left column: the status line as a `note` with an 8px static `live` dot; the h1 (first and last
   name on one line where it fits, `text-wrap: balance`); the role sentence at `lead` size in `ink`;
   the tagline at `body` size in `ink-dim`, max `52ch`; the two actions (*See my agent work* solid
-  coral, *Résumé* outline); then the status facts from `status` as a compact two-column definition
+  accent, *Résumé* outline); then the status facts from `status` as a compact two-column definition
   list in `note` size under a 1px rule (keys in `ink-faint` as written in the registry but rendered
   in sentence case via CSS `text-transform: lowercase` + `::first-letter` uppercase, values in
   `ink`). Skip the `STATUS` row; the status line above already says it.
@@ -184,11 +191,11 @@ Each uses the two-column `Section` (§3). Inside the body column:
   URL) and, right-aligned, the period in `note`. Row 2: title and location in `note`. Then the
   bullets: the current role's are open; the others sit behind the existing accessible
   show/hide control (keep `inert`, `aria-expanded`, the grid-rows transition). Bullets at `body`
-  size, `list-disc`, coral markers, measure 65ch.
+  size, `list-disc`, accent markers, measure 65ch.
 - **Case studies** — stays between Experience and Projects, as a `Section`-styled block titled
   "How the agent work was built" (keep the `aria-labelledby` id). Three columns of: org and period
   in `note`, title at h3, description at `body` in `ink-dim`, and the "Read the … case study" link.
-  White ground, 1px rule above each column. Hover: the title takes the coral underline; no
+  White ground, 1px rule above each column. Hover: the title takes the accent underline; no
   background inversion.
 - **Projects** — the two featured projects each get a full-width row: the capture through `Lens`
   (aspect 16:9, radius 10px, 1px `line-bright` border) at 7/12, the write-up at 5/12 (h3,
@@ -228,13 +235,13 @@ Quiet and short. House ease `cubic-bezier(0.16, 1, 0.3, 1)`.
   left, and each `.rule-row` / entry rises 16px and fades in across the first 180px of its entry.
   Finished state where unsupported.
 - Buttons: background and colour transition 150ms; `:active` translateY(1px).
-- Links: the coral underline thickens 2px → 3px on hover.
+- Links: the accent underline thickens 2px → 3px on hover.
 - Nothing follows the pointer except the lens. No parallax, no pinning, no counters, no ticker.
 - `prefers-reduced-motion`: all of the above off.
 
 ## 7. Accessibility and performance floor
 
-- One h1. Sections h2, entries h3. Focus ring: 2px `ink` (coral on `band`), offset 3px. Touch
+- One h1. Sections h2, entries h3. Focus ring: 2px `ink` (accent on `band`), offset 3px. Touch
   targets ≥ 44px. Text contrast ≥ 4.5:1 in both themes.
 - The lens is an enhancement: every picture has real alt text, and no information exists only in a
   print twin.
@@ -258,7 +265,7 @@ use `next/link`. Text and links are always in the server HTML and never start hi
 
 The owner's verdict on v5 as first shipped: "this one is too simple". v4 was too loud and v5 too
 plain, so v5.1 keeps everything that made v5 readable (the type scale in §3, sentence case, body
-measure, coral as a mark, the lens) and adds richness in three ways only: **bigger and more
+measure, accent as a mark, the lens) and adds richness in three ways only: **bigger and more
 pictures, real interactive components, and print-sheet detail**. It must not bring back all-caps
 type, text larger than the name, numbered section headers, tickers or counters.
 
@@ -279,8 +286,8 @@ type, text larger than the name, numbered section headers, tickers or counters.
 - `lg+`: fills the first screen (`min-h-[100svh]`, content vertically centred, nav overlaps).
   Columns 6fr / 6fr. Name size becomes `clamp(3rem, 7vw, 6rem)`; this is the largest text on the
   site and the only place it is used.
-- Under the name, a hand-drawn coral underline: one inline SVG path (a loose two-pass scribble,
-  `stroke-width` 5, round caps, `coral`), spanning the name's width, drawn on load with
+- Under the name, a hand-drawn accent underline: one inline SVG path (a loose two-pass scribble,
+  `stroke-width` 5, round caps, `accent`), spanning the name's width, drawn on load with
   `stroke-dashoffset` over 700ms after the name appears. `aria-hidden`.
 - The portrait becomes a **stack of two prints**: the print twin as its own full frame behind
   (rotated -4°, shifted 28px left and 18px down, 1px `line-bright` border, 8px `void` mat), and
@@ -307,7 +314,7 @@ the same height (`clamp(15rem, 34vh, 22rem)`), captures at 16:9 and screens at 9
 ### 11.4 Experience becomes a two-pane browser (`lg+`)
 
 - Left pane (18rem): the companies as a vertical ARIA tablist (company in `h3` weight at `body`
-  size, period beneath in `note`). The selected tab has a 2px coral bar on its left edge
+  size, period beneath in `note`). The selected tab has a 2px accent bar on its left edge
   (drawn with a full-height pseudo-element inside a square-cornered row) and `ink` text; others
   are `ink-dim`. Arrow keys move selection (roving tabindex, `aria-selected`,
   `aria-controls`). Hover does not select; click and keyboard do.
@@ -327,7 +334,7 @@ ruled list.
 
 - The Apps section takes `tone="band"` (dark in both themes) so the phones read as lit objects.
 - A row of the four product screens, bottom-aligned, each in a `Frame` with its `Lens`, each a
-  button in an ARIA tablist. The selected one is 15rem wide with a 2px coral outline offset 6px;
+  button in an ARIA tablist. The selected one is 15rem wide with a 2px accent outline offset 6px;
   the others are 11rem wide at 70% opacity. Selecting animates width and opacity with a spring.
   The first app is selected initially.
 - Beneath the row, the selected app's panel: icon, name (h2 size), kind, status word and detail,
@@ -338,7 +345,7 @@ ruled list.
 
 ### 11.7 Kind words
 
-The first testimonial is a pull quote at `lead` size spanning the body column, with a 3px coral
+The first testimonial is a pull quote at `lead` size spanning the body column, with a 3px accent
 rule above it. The remaining three sit beneath in a three-column ruled row at `body` size
 (one column below `lg`).
 
@@ -367,7 +374,7 @@ rule above it. The remaining three sit beneath in a three-column ruled row at `b
 
 - `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
 - `grep -rn "uppercase\|\.display\|font-stretch\|Archivo" app components` returns nothing.
-- No text on any page is larger than the hero name; no element uses a coral background larger than
+- No text on any page is larger than the hero name; no element uses a accent background larger than
   a button.
 - The lens works on the hero portrait, both featured captures and all four app screens: the print
   registers exactly with the picture, the ring follows with a slight trail, and it closes on leave.
