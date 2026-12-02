@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import MagneticButton from "@/components/ui/MagneticButton";
-import Backdrop from "@/components/layout/Backdrop";
+import Button from "@/components/ui/Button";
 
 /**
  * Without this export the 404 inherits the root layout's metadata wholesale —
@@ -27,23 +26,19 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-6">
-      <Backdrop />
+    <main className="on-coral flex min-h-[100dvh] w-full flex-col justify-between bg-coral px-5 py-8 text-on-coral md:px-11">
+      <p className="text-[0.9375rem] font-semibold">Page not found</p>
 
-      <div className="glass-strong relative z-10 flex max-w-lg flex-col items-center px-8 py-12 text-center md:px-14">
-        <p className="span-label">Page not found</p>
+      <div>
+        <h1 className="display text-[min(46vw,60svh)]">404</h1>
 
-        <h1 className="mt-6 font-display text-[clamp(4.5rem,18vw,10rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">
-          404
-        </h1>
-
-        <p className="mt-6 max-w-md text-[1.0625rem] leading-[1.65] text-ink-dim">
+        <p className="mt-6 max-w-[44ch] text-[1.25rem] font-medium leading-[1.4]">
           Nothing lives at this address. The rest of the site is one tap away.
         </p>
 
-        <MagneticButton href="/" variant="solid" className="mt-10">
+        <Button href="/" variant="solid" className="mt-8">
           Back to the homepage
-        </MagneticButton>
+        </Button>
       </div>
     </main>
   );

@@ -44,9 +44,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main id="main" className="min-h-screen">
       <div className="mx-auto max-w-3xl px-6 py-28 md:px-10 md:py-40">
-        <p className="span-label">Privacy Policy</p>
-
-        <h1 className="mt-6 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink text-balance">
+        <h1 className="display text-[clamp(2.75rem,7vw,5rem)]">
           Privacy Policy
         </h1>
 

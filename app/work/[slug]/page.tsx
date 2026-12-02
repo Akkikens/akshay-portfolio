@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import Backdrop from "@/components/layout/Backdrop";
 import Footer from "@/components/layout/Footer";
 import SubpageHeader from "@/components/layout/SubpageHeader";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
@@ -64,12 +63,11 @@ export default async function CaseStudyPage({ params }: Props) {
   const tall = study.image && study.image.height > study.image.width;
 
   return (
-    <div className="relative min-h-screen w-full">
+    <div className="min-h-screen w-full">
       <JsonLd data={buildCaseStudyJsonLd(study)} />
-      <Backdrop />
       <SubpageHeader />
 
-      <main id="main" className="relative z-[1] mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-10 md:pt-32">
+      <main id="main" className="mx-auto max-w-[88rem] px-5 pb-24 pt-24 md:px-11 md:pt-28">
         <nav aria-label="Breadcrumb" className="text-[0.875rem] text-ink-dim">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -84,14 +82,11 @@ export default async function CaseStudyPage({ params }: Props) {
           </ol>
         </nav>
 
-        <header className="glass-strong mt-6 !rounded-[1.75rem] p-7 sm:p-10 md:p-12">
-          <p className="span-label">
-            {study.org} · {study.period}
+        <header className="mt-6 border-t-[3px] border-ink pt-6">
+          <h1 className="display text-[clamp(2.5rem,6vw,5rem)]">{study.title}</h1>
+          <p className="mt-4 text-[1rem] font-bold">
+            {study.org} · {study.period} · {study.role}
           </p>
-          <h1 className="mt-4 text-balance font-display text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
-            {study.title}
-          </h1>
-          <p className="mt-3 text-[0.9375rem] font-medium text-ink-dim">{study.role}</p>
           <p className="mt-5 max-w-3xl text-pretty text-[1.0625rem] leading-[1.7] text-ink-dim">{study.summary}</p>
 
           {study.stats.length ? (
@@ -99,7 +94,7 @@ export default async function CaseStudyPage({ params }: Props) {
               {study.stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col">
                   <dt className="order-2 text-[0.8125rem] text-ink-faint">{stat.label}</dt>
-                  <dd className="order-1 m-0 font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-signal">
+                  <dd className="display order-1 m-0 text-[3rem]">
                     {stat.value}
                   </dd>
                 </div>
@@ -115,11 +110,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-5 text-[0.9375rem] font-semibold ${
-                    i === 0
-                      ? "bg-signal text-on-signal hover:bg-signal-bright"
-                      : "border border-line-bright text-ink hover:border-signal hover:text-signal"
-                  }`}
+                  className={`btn ${i === 0 ? "btn--solid" : ""}`}
                 >
                   {link.label}
                   <ArrowIcon />
@@ -132,84 +123,73 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className={`mt-8 grid gap-8 ${study.image ? (tall ? "lg:grid-cols-[minmax(0,1fr)_18rem]" : "") : ""}`}>
           <div className="flex flex-col gap-6">
             {study.image && !tall ? (
-              <figure className="glass-panel p-2">
+              <figure className="border border-ink">
                 <img
                   src={study.image.src}
                   width={study.image.width}
                   height={study.image.height}
                   alt={study.image.alt}
                   decoding="async"
-                  className="block h-auto w-full rounded-[0.9rem]"
+                  className="block h-auto w-full"
                 />
               </figure>
             ) : null}
 
             {study.sections.map((section) => (
-              <section key={section.heading} className="glass-panel p-6 sm:p-8">
-                <h2 className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink">
-                  {section.heading}
-                </h2>
-                {section.paragraphs?.map((p) => (
-                  <p key={p} className="mt-3 text-[1rem] leading-[1.7] text-ink-dim">
-                    {p}
-                  </p>
-                ))}
-                {section.bullets ? (
-                  <ul className="mt-4 flex flex-col gap-2.5">
-                    {section.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[1rem] leading-[1.65] text-ink-dim">
-                        <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 flex-none rounded-full bg-signal" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+              <section key={section.heading} className="rule-row grid gap-x-9 gap-y-3 py-7 md:grid-cols-[14rem_minmax(0,1fr)]">
+                <h2 className="display text-[2rem]">{section.heading}</h2>
+                <div className="max-w-[68ch]">
+                  {section.paragraphs?.map((p) => (
+                    <p key={p} className="mb-3 text-ink-dim">
+                      {p}
+                    </p>
+                  ))}
+                  {section.bullets ? (
+                    <ul className="list-disc space-y-2 pl-5 text-ink-dim marker:text-coral">
+                      {section.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </section>
             ))}
 
-            <section className="glass-panel p-6 sm:p-8">
-              <h2 className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink">Stack</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {study.stack.map((item) => (
-                  <li key={item} className="rounded-full border border-line-bright px-3 py-1.5 text-[0.875rem] text-ink-dim">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <section className="rule-row grid gap-x-9 gap-y-3 py-7 md:grid-cols-[14rem_minmax(0,1fr)]">
+              <h2 className="display text-[2rem]">Stack</h2>
+              <p className="max-w-[68ch] font-semibold text-ink-dim">{study.stack.join(" / ")}</p>
             </section>
           </div>
 
           {study.image && tall ? (
             <figure className="order-first mx-auto w-full max-w-[16rem] lg:order-none lg:sticky lg:top-24 lg:self-start">
               <div className="phone-frame">
-                <div className="phone-frame__screen">
-                  <img
-                    src={study.image.src}
-                    width={study.image.width}
-                    height={study.image.height}
-                    alt={study.image.alt}
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
-                </div>
+                <img
+                  src={study.image.src}
+                  width={study.image.width}
+                  height={study.image.height}
+                  alt={study.image.alt}
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
               </div>
             </figure>
           ) : null}
         </div>
 
         <section aria-labelledby="more-work" className="mt-16">
-          <h2 id="more-work" className="font-display text-[1.5rem] font-semibold tracking-[-0.03em] text-ink">
+          <h2 id="more-work" className="display text-[2.5rem]">
             More case studies
           </h2>
           <div className="mt-6">
             <CaseStudyCards exclude={study.slug} />
           </div>
           <p className="mt-10 text-[1rem] text-ink-dim">
-            <Link href="/" className="font-semibold text-signal hover:text-signal-bright">
+            <Link href="/" className="link-sweep font-bold text-ink">
               Back to Akshay Kalapgar&apos;s homepage
             </Link>{" "}
             or{" "}
-            <Link href="/#contact" className="font-semibold text-signal hover:text-signal-bright">
+            <Link href="/#contact" className="link-sweep font-bold text-ink">
               get in touch about AI agent roles
             </Link>
             .
@@ -217,9 +197,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
       </main>
 
-      <div className="relative z-[1]">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

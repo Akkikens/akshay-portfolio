@@ -276,10 +276,10 @@ export const projects: Project[] = [
   },
 ];
 
-export type AppStatus = "beta" | "in-development" | "concept";
+export type AppStatus = "published" | "beta" | "in-development" | "concept";
 
-/** The chips a card shows. An app can carry more than one (beta + in review). */
-export type AppChip = "beta" | "in-review" | "in-development" | "concept";
+/** The chips a card shows. An app can carry more than one. */
+export type AppChip = "published" | "beta" | "in-review" | "in-development" | "concept";
 
 export type AppLink = { label: string; href: string };
 
@@ -317,9 +317,9 @@ export const apps: App[] = [
       "Full custom keyboard: autocorrect, predictions, Apple-style emoji panel",
       "Never logs keystrokes; App Attest and rate limits on the backend",
     ],
-    status: "beta",
-    chips: ["beta", "in-review"],
-    statusLabel: "Free public beta on TestFlight · App Store version in review",
+    status: "published",
+    chips: ["published"],
+    statusLabel: "Free on the App Store since October 2026",
     platforms: "iPhone",
     icon: { src: "/apps/wingline-icon.webp", alt: "Wingline app icon" },
     screen: {
@@ -330,8 +330,34 @@ export const apps: App[] = [
       focus: "bottom",
     },
     links: [
+      { label: "Get it on the App Store", href: "https://apps.apple.com/us/app/wingline-ai-dating-keyboard/id6824693923" },
       { label: "getwingline.com", href: "https://getwingline.com" },
-      { label: "Join the TestFlight beta", href: "https://testflight.apple.com/join/PKarSM94" },
+    ],
+  },
+  {
+    name: "Mafia Night",
+    kind: "Voice party game where the app is the narrator",
+    description:
+      "Mafia with friends, and nobody has to narrate. The app deals secret roles, runs the night, counts the votes and mutes and unmutes players by itself. Play in one room with voice off, apart on live voice, or alone in a practice game against bots.",
+    highlights: [
+      "6 to 20 players, in English and Hinglish",
+      "Live voice between players that is never recorded",
+      "No accounts, no ads, no purchases and no tracking",
+    ],
+    status: "published",
+    chips: ["published"],
+    statusLabel: "Free on the App Store since November 2026 · 18+",
+    platforms: "iPhone",
+    icon: { src: "/apps/mafia-night-icon.svg", alt: "Mafia Night app icon" },
+    screen: {
+      src: "/apps/mafia-night-screen.webp",
+      width: 540,
+      height: 1174,
+      alt: "Mafia Night night phase as the Detective, with one player picked and the timer running",
+      focus: "top",
+    },
+    links: [
+      { label: "Get it on the App Store", href: "https://apps.apple.com/us/app/mafia-night-voice-party-game/id6840271490" },
     ],
   },
   {

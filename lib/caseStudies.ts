@@ -158,12 +158,12 @@ export const caseStudies: CaseStudy[] = [
       "Wingline, built by Akshay Kalapgar: an iPhone keyboard that writes replies, polishes drafts and drafts dating openers with on-device Apple Intelligence.",
     role: "Built and shipped on my own",
     org: "Wingline",
-    period: "In public beta",
+    period: "On the App Store",
     stack: ["iOS keyboard extension", "Apple Intelligence", "App Attest"],
     summary:
       "Wingline is an AI texting assistant that lives in the iPhone keyboard. Copy a message and tap Reply for three options in your own texting style, tap Polish to clean up a draft without sounding like a robot, or get dating openers written from the other person's actual profile.",
     stats: [
-      { value: "Beta", label: "free public beta on TestFlight" },
+      { value: "Live", label: "free on the App Store" },
       { value: "On-device", label: "Apple Intelligence by default" },
     ],
     sections: [
@@ -191,12 +191,12 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Status",
-        bullets: ["Free public beta on TestFlight; the App Store version is in review."],
+        bullets: ["Published on the App Store in October 2026 as a free download for iPhone."],
       },
     ],
     links: [
+      { label: "Get it on the App Store", href: "https://apps.apple.com/us/app/wingline-ai-dating-keyboard/id6824693923" },
       { label: "getwingline.com", href: "https://getwingline.com" },
-      { label: "Join the TestFlight beta", href: "https://testflight.apple.com/join/PKarSM94" },
     ],
     image: {
       src: "/apps/wingline-screen.webp",
