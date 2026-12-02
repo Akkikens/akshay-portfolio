@@ -1,5 +1,7 @@
 import Section from "@/components/ui/Section";
 import Lens from "@/components/motion/Lens";
+import Frame from "@/components/ui/Frame";
+import { FRAME_START } from "@/lib/frames";
 import { sectionById, projects, type Project } from "@/lib/content";
 
 const section = sectionById("projects");
@@ -19,9 +21,9 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.name}: view source on GitHub`}
-          className="link-sweep inline-flex min-h-[44px] items-center"
+          className="inline-flex min-h-[44px] items-center"
         >
-          Source
+          <span className="link-sweep">Source</span>
         </a>
       ) : null}
       {project.live ? (
@@ -30,40 +32,45 @@ function ProjectLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.name}: view live`}
-          className="link-sweep inline-flex min-h-[44px] items-center"
+          className="inline-flex min-h-[44px] items-center"
         >
-          Live
+          <span className="link-sweep">Live</span>
         </a>
       ) : null}
     </div>
   );
 }
 
-/** A featured project: the capture through the lens beside the write-up, alternating sides. */
-function FeaturedProject({ project, index }: { project: Project; index: number }) {
-  const reversed = index % 2 === 1;
-
+/**
+ * A featured project: the capture in a numbered frame at the full column
+ * width, then the title and stack beside the description and links.
+ */
+function FeaturedProject({ project, n }: { project: Project; n: number }) {
   return (
-    <article className="entry grid items-start gap-x-10 gap-y-6 lg:grid-cols-12">
+    <article className="entry flex flex-col gap-8">
       {project.image ? (
-        <Lens
-          src={project.image.src}
-          under={project.image.print}
-          alt={`${project.name} screenshot`}
-          width={project.image.width}
-          height={project.image.height}
-          className={`aspect-video rounded-[10px] border border-line-bright bg-raised lg:col-span-7 ${
-            reversed ? "lg:order-2" : ""
-          }`}
-          imgClassName="object-cover"
-        />
+        <Frame n={n} label={project.name}>
+          <Lens
+            src={project.image.src}
+            under={project.image.print}
+            alt={`${project.name} screenshot`}
+            width={project.image.width}
+            height={project.image.height}
+            className="aspect-video rounded-[10px] border border-line-bright bg-raised"
+            imgClassName="object-cover"
+          />
+        </Frame>
       ) : null}
 
-      <div className="flex flex-col gap-3 lg:col-span-5">
-        <h3 className="t-h3">{project.name}</h3>
-        <p>{project.description}</p>
-        <TechLine tech={project.tech} />
-        <ProjectLinks project={project} />
+      <div className="grid gap-x-10 gap-y-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="flex flex-col gap-2">
+          <h3 className="t-h3">{project.name}</h3>
+          <TechLine tech={project.tech} />
+        </div>
+        <div className="flex flex-col gap-3">
+          <p className="max-w-[65ch]">{project.description}</p>
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );
@@ -87,12 +94,12 @@ export default function Projects() {
 
   return (
     <Section id={section.id} title={section.title}>
-      <div className="flex flex-col gap-16">
+      <div className="flex flex-col gap-24">
         {featured.map((project, i) => (
-          <FeaturedProject key={project.name} project={project} index={i} />
+          <FeaturedProject key={project.name} project={project} n={FRAME_START.projects + i} />
         ))}
       </div>
-      <div className="mt-16 grid gap-x-10 xl:grid-cols-2">
+      <div className="mt-24 grid gap-x-10 xl:grid-cols-2">
         {rest.map((project) => (
           <ProjectEntry key={project.name} project={project} />
         ))}

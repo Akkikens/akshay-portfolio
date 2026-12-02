@@ -1,7 +1,13 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
 import Lens from "@/components/motion/Lens";
+import Frame from "@/components/ui/Frame";
+import { useMedia, useTabs } from "@/components/ui/useTabs";
 import { sectionById, apps, type App, type AppChip } from "@/lib/content";
+import { FRAME_START } from "@/lib/frames";
 
 const section = sectionById("apps");
 
@@ -30,42 +36,32 @@ function Status({ app }: { app: App }) {
   );
 }
 
-/** One product: its phone screen through the lens beside the write-up. */
-function AppEntry({ app }: { app: App }) {
+/** One product's panel: the write-up for the selected screen, two columns on lg+. */
+function AppPanel({ app }: { app: App }) {
   return (
-    <article className="rule-row flex flex-col gap-6 pb-10 pt-6 sm:flex-row">
-      {app.screen ? (
-        <Lens
-          src={app.screen.src}
-          under={app.screen.print}
-          alt={app.screen.alt}
-          width={app.screen.width}
-          height={app.screen.height}
-          size={150}
-          className="aspect-[9/16] w-[11rem] shrink-0 self-start rounded-[22px] border border-line-bright bg-raised"
-          imgClassName={`object-cover ${app.screen.focus === "bottom" ? "object-bottom" : "object-top"}`}
-        />
-      ) : null}
-
-      <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex items-center gap-3">
+    <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-4">
           {app.icon ? (
             <img
               src={app.icon.src}
-              width={40}
-              height={40}
+              width={48}
+              height={48}
               loading="lazy"
               decoding="async"
               alt={app.icon.alt}
-              className="h-10 w-10 flex-none rounded-[22%]"
+              className="h-12 w-12 flex-none rounded-[22%]"
             />
           ) : null}
-          <h3 className="t-h3">{app.name}</h3>
+          <h3 className="t-h2">{app.name}</h3>
         </div>
         <p className="t-note text-ink-faint">{app.kind}</p>
         <Status app={app} />
-        <p>{app.description}</p>
-        <ul className="list-disc space-y-1 pl-5 marker:text-coral">
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-4">
+        <p className="max-w-[65ch]">{app.description}</p>
+        <ul className="max-w-[65ch] list-disc space-y-1 pl-5 marker:text-coral">
           {app.highlights.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -82,7 +78,82 @@ function AppEntry({ app }: { app: App }) {
           </div>
         ) : null}
       </div>
-    </article>
+    </div>
+  );
+}
+
+const SPRING = {
+  type: "spring" as const,
+  stiffness: 260,
+  damping: 30,
+  mass: 0.8,
+};
+
+/**
+ * The four product screens as a tablist, bottom-aligned on the band: the
+ * selected one wide under a coral outline, the rest narrower and dimmed.
+ * Below md, an equal-width snap scroller where a tap selects.
+ */
+function AppBrowser({ products }: { products: App[] }) {
+  const md = useMedia("(min-width: 48rem)");
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const spring = reduced ? { duration: 0 } : SPRING;
+  const { selected, listProps, tabProps, panelProps } = useTabs({
+    count: products.length,
+    id: "apps-browser",
+  });
+
+  return (
+    <>
+      <div
+        {...listProps}
+        aria-label={section.label}
+        className="no-scrollbar -mx-2 flex snap-x snap-mandatory items-end gap-4 overflow-x-auto p-2 md:snap-none lg:overflow-visible"
+      >
+        {products.map((app, i) => {
+          const isSelected = i === selected;
+          return (
+            <motion.div
+              key={app.name}
+              {...tabProps(i)}
+              aria-label={app.name}
+              initial={false}
+              animate={{ width: md && isSelected ? "15rem" : "11rem" }}
+              transition={spring}
+              className="shrink-0 snap-start rounded-[22px] outline-offset-[10px]"
+            >
+              <Frame n={FRAME_START.apps + i} label={app.name}>
+                {app.screen ? (
+                  // Only the screen dims; the caption stays at full contrast on the band.
+                  <motion.div initial={false} animate={{ opacity: isSelected ? 1 : 0.7 }} transition={spring}>
+                    <Lens
+                      src={app.screen.src}
+                      under={app.screen.print}
+                      alt={app.screen.alt}
+                      width={app.screen.width}
+                      height={app.screen.height}
+                      size={150}
+                      className={`aspect-[9/16] w-full touch-pan-x rounded-[22px] border border-line-bright bg-raised ${
+                        isSelected ? "outline-2 outline-offset-[6px] outline-coral" : ""
+                      }`}
+                      imgClassName={`object-cover ${app.screen.focus === "bottom" ? "object-bottom" : "object-top"}`}
+                    />
+                  </motion.div>
+                ) : null}
+              </Frame>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <div className="mt-12">
+        {products.map((app, i) => (
+          <div key={app.name} {...panelProps(i)} className="tab-panel outline-offset-8">
+            <AppPanel app={app} />
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -103,21 +174,21 @@ function ConceptRow({ app }: { app: App }) {
   );
 }
 
+/**
+ * Apps on the night band (SPEC §11.6): the product screens as a row of
+ * tabs, the selected product's write-up beneath, the concept as one ruled
+ * row below. The title sits above the row, which is too wide for the body
+ * column beside it.
+ */
 export default function Apps() {
-  const products = apps.filter((app) => app.status !== "concept");
+  const products = apps.filter((app) => app.status !== "concept" && app.screen);
   const concepts = apps.filter((app) => app.status === "concept");
 
   return (
-    <Section id={section.id} title={section.title}>
-      {/* One product per row: inside the section's body column a 2 × 2 grid
-          leaves the text beside an 11rem screen about 200px wide. */}
-      <div className="grid gap-x-10">
-        {products.map((app) => (
-          <AppEntry key={app.name} app={app} />
-        ))}
-      </div>
+    <Section id={section.id} title={section.title} tone="band" stacked>
+      <AppBrowser products={products} />
       {concepts.length ? (
-        <div className="mt-6 border-b border-line-bright">
+        <div className="mt-16 border-b border-line-bright">
           {concepts.map((app) => (
             <ConceptRow key={app.name} app={app} />
           ))}

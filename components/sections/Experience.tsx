@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Section from "@/components/ui/Section";
+import { useTabs } from "@/components/ui/useTabs";
 import { jobs, sectionById, type Job } from "@/lib/content";
 
 const section = sectionById("experience");
@@ -97,7 +98,69 @@ function JobEntry({ job, index, current, expanded, onToggle }: JobEntryProps) {
   );
 }
 
-/** Career history, newest first. The current role is open; the rest open on request. */
+/**
+ * lg+: a two-pane browser. The companies are a vertical tablist on the left;
+ * the selected job's title, location and bullets on the right (SPEC §11.4).
+ */
+function ExperienceTabs() {
+  const { selected, listProps, tabProps, panelProps } = useTabs({
+    count: jobs.length,
+    id: "experience-browser",
+    orientation: "vertical",
+  });
+
+  return (
+    <div className="hidden gap-x-10 border-t border-line-bright pt-2 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div {...listProps} aria-label={section.title} className="flex flex-col">
+        {jobs.map((job, i) => {
+          const isSelected = i === selected;
+          return (
+            <button
+              key={job.company}
+              type="button"
+              {...tabProps(i)}
+              className={`relative flex min-h-[44px] flex-col items-start py-3 pl-5 pr-3 text-left transition-colors duration-150 before:absolute before:inset-y-0 before:left-0 before:w-0.5 ${
+                isSelected ? "text-ink before:bg-coral" : "text-ink-dim before:bg-line hover:text-ink"
+              }`}
+            >
+              <span className="font-[650] leading-snug">{job.company}</span>
+              <span className="t-note text-ink-faint">{job.period}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="min-w-0 pt-3">
+        {jobs.map((job, i) => (
+          <div key={job.company} {...panelProps(i)} className="tab-panel outline-offset-8">
+            <div className="t-note text-ink-faint">
+              {/* The company again, as the entry's h3, so its link survives outside the tab button. */}
+              <h3 className="inline font-semibold text-ink">
+                {job.url ? (
+                  <a href={job.url} target="_blank" rel="noopener noreferrer" className="link-sweep">
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
+              </h3>
+              {" · "}
+              {job.title} · {job.location}
+            </div>
+            <div className="mt-4">
+              <Bullets bullets={job.bullets} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Career history, newest first. Below lg, the v5 accordion: the current role
+ * is open; the rest open on request. lg+, the two-pane browser.
+ */
 export default function Experience() {
   const [expanded, setExpanded] = useState<boolean[]>(() => jobs.map(() => false));
 
@@ -107,7 +170,7 @@ export default function Experience() {
 
   return (
     <Section id={section.id} title={section.title}>
-      <div className="border-b border-line-bright">
+      <div className="border-b border-line-bright lg:hidden">
         {jobs.map((job, index) => (
           <JobEntry
             key={job.company}
@@ -119,6 +182,7 @@ export default function Experience() {
           />
         ))}
       </div>
+      <ExperienceTabs />
     </Section>
   );
 }

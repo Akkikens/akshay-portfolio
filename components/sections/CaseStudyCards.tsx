@@ -30,7 +30,7 @@ export default function CaseStudyCards({
               {study.title}
             </span>
             <span className="text-ink-dim">{study.description}</span>
-            <span className="link-sweep mt-auto pt-2 font-semibold">Read the {study.name} case study</span>
+            <span className="link-sweep mt-auto self-start pt-2 font-semibold">Read the {study.name} case study</span>
           </Link>
         </li>
       ))}
