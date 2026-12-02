@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import Backdrop from "@/components/layout/Backdrop";
 import Footer from "@/components/layout/Footer";
 import SubpageHeader from "@/components/layout/SubpageHeader";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
@@ -31,15 +30,11 @@ export const metadata: Metadata = {
 /** Index of the /work/ case studies. */
 export default function WorkIndex() {
   return (
-    <div className="relative min-h-screen w-full">
-      <Backdrop />
+    <div className="min-h-screen w-full">
       <SubpageHeader />
-      <main id="main" className="relative z-[1] mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-10 md:pt-36">
-        <p className="span-label">Case studies</p>
-        <h1 className="mt-4 text-balance font-display text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
-          AI agent work, in detail
-        </h1>
-        <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.7] text-ink-dim">
+      <main id="main" className="mx-auto max-w-[88rem] px-5 pb-24 pt-28 md:px-11 md:pt-36">
+        <h1 className="display text-[clamp(2.75rem,7vw,6rem)]">AI agent work, in detail</h1>
+        <p className="mt-6 max-w-[62ch] text-[1.125rem] leading-[1.55] text-ink-dim">
           How I build agent systems that hold up in production: the problem, the approach, the
           architecture and what it changed.
         </p>
@@ -47,14 +42,12 @@ export default function WorkIndex() {
           <CaseStudyCards />
         </div>
         <p className="mt-12 text-[1rem] text-ink-dim">
-          <Link href="/" className="font-semibold text-signal hover:text-signal-bright">
+          <Link href="/" className="link-sweep font-bold text-ink">
             Back to Akshay Kalapgar&apos;s homepage
           </Link>
         </p>
       </main>
-      <div className="relative z-[1]">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

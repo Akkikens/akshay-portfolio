@@ -1,6 +1,5 @@
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import Backdrop from "@/components/layout/Backdrop";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildJsonLd } from "@/lib/jsonld";
 
@@ -17,32 +16,26 @@ import Contact from "@/components/sections/Contact";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
 
 /**
- * One long scroll of glass over a soft luminous ground: the agent-engineer
- * pitch, the person, the work and proof, then the apps and the handoff.
+ * The Talk Bill: the bill's face (name, portrait, running order), then one
+ * full-width band per section, closing on the ink band with contact.
  */
 export default function Home() {
   return (
-    <div id="top" className="relative min-h-screen w-full">
+    <div id="top" className="min-h-screen w-full">
       <JsonLd data={buildJsonLd()} />
-      <link rel="preload" as="image" href="/portrait-hero.webp" media="(min-width: 1024px)" fetchPriority="high" />
-      <link rel="preload" as="image" href="/portrait-avatar.webp" media="(max-width: 1023.98px)" fetchPriority="high" />
-      <Backdrop />
+      <link rel="preload" as="image" href="/portrait-hero.webp" fetchPriority="high" />
       <Nav />
-      <main id="main" tabIndex={-1} className="relative z-[1] outline-none">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <StatusStrip />
         <About />
         <Experience />
-        <section aria-labelledby="case-studies-title" className="relative pb-8 md:pb-12">
-          <div className="mx-auto max-w-6xl px-6 md:px-10">
-            <p className="span-label">Case studies</p>
-            <h2
-              id="case-studies-title"
-              className="mt-4 font-display text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-[-0.03em] text-ink"
-            >
+        <section aria-labelledby="case-studies-title" className="on-band bg-band py-16 text-band-ink md:py-20">
+          <div className="mx-auto max-w-[88rem] px-5 md:px-11">
+            <h2 id="case-studies-title" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
               How the agent work was built
             </h2>
-            <div className="mt-8">
+            <div className="mt-9">
               <CaseStudyCards />
             </div>
           </div>
@@ -54,9 +47,7 @@ export default function Home() {
         <Apps />
         <Contact />
       </main>
-      <div className="relative z-[1]">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

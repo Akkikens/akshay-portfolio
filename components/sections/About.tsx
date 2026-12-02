@@ -1,104 +1,57 @@
-import Reveal from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
 import { about, sectionById } from "@/lib/content";
 
 const aboutSection = sectionById("about");
 
 /**
- * Profile section (§5.4), the first section after the hero: bio and mission
- * on the left (7/12), the skill cloud on the right (5/12), and a compact
- * metrics readout spanning the full width beneath. The portrait lives in
- * the hero.
+ * The first band after the bill's face: the bio at reading size with the
+ * mission set on a coral block, the skills as a ruled listing beside it, and
+ * the six career figures in a full-width grid where each owns one cell.
  */
 export default function About() {
   return (
-    <Section
-      id={aboutSection.id}
-      index={aboutSection.index}
-      label={aboutSection.label}
-      title={aboutSection.title}
-      annotation={aboutSection.annotation}
-    >
-      <div className="grid gap-12 md:grid-cols-12 md:gap-8 lg:gap-14">
-        {/* Bio and mission */}
-        <div className="md:col-span-7">
-          <Reveal>
-            <div className="glass-panel space-y-5 p-6 sm:p-8">
-              {about.paragraphs.map((paragraph, i) => (
-                <p
-                  key={`about-p-${i}`}
-                  className={
-                    i === 0
-                      ? "text-[1.25rem] leading-[1.6] text-ink"
-                      : "text-base leading-[1.65] text-ink-dim"
-                  }
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="glass-panel relative mt-8 overflow-hidden p-6 sm:p-8">
-              <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-signal" />
-              <p className="span-label">Mission</p>
-              <p className="mt-3 text-balance text-[1.0625rem] leading-[1.65] text-ink">
-                {about.mission}
+    <Section {...aboutSection}>
+      <div className="grid gap-x-11 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div>
+          <div className="max-w-[66ch] space-y-5">
+            {about.paragraphs.map((paragraph, i) => (
+              <p
+                key={`about-p-${i}`}
+                className={
+                  i === 0
+                    ? "text-[clamp(1.25rem,1.9vw,1.5rem)] font-medium leading-[1.4] tracking-[-0.01em]"
+                    : "text-ink-dim"
+                }
+              >
+                {paragraph}
               </p>
-            </div>
-          </Reveal>
+            ))}
+          </div>
 
+          <div className="on-coral mt-9 max-w-[66ch] bg-coral p-6 text-on-coral sm:p-8">
+            <h3 className="display text-[1.75rem]">Mission</h3>
+            <p className="mt-3 text-[1.125rem] font-medium leading-[1.5]">{about.mission}</p>
+          </div>
         </div>
 
-        {/* Skills */}
-        <div className="md:col-span-5">
-          <Reveal delay={0.14}>
-            <div className="glass-panel space-y-6 p-6 sm:p-8">
-              {about.skillGroups.map((group) => (
-                <div key={group.label}>
-                  <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.1em] text-ink-faint">
-                    {group.label}
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <li key={skill}>
-                        <span className="inline-flex items-center rounded-full border border-line px-3 py-1.5 text-[0.875rem] text-ink-dim transition-colors duration-200 hover:border-signal hover:text-ink">
-                          {skill}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+        <dl className="self-start border-b border-line-bright">
+          {about.skillGroups.map((group) => (
+            <div key={group.label} className="rule-row grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
+              <dt className="text-[0.875rem] font-bold tracking-[0.03em]">{group.label}</dt>
+              <dd className="m-0 text-ink-dim">{group.skills.join(", ")}</dd>
             </div>
-          </Reveal>
-        </div>
-
+          ))}
+        </dl>
       </div>
 
-      {/* Metrics: a compact stat row */}
-      <Reveal delay={0.2}>
-        <div className="glass-panel mt-16 overflow-x-auto">
-          <dl className="flex min-w-max">
-            {about.metrics.map((metric, i) => (
-              <div
-                key={metric.label}
-                className={`flex flex-col gap-1.5 px-6 py-5 sm:px-8 ${
-                  i === 0 ? "" : "border-l border-line"
-                }`}
-              >
-                <dt className="order-2 whitespace-nowrap font-mono text-base font-medium uppercase tracking-[0.08em] text-ink-faint">
-                  {metric.label}
-                </dt>
-                <dd className="order-1 m-0 font-mono text-2xl font-bold tracking-tight text-signal sm:text-[1.75rem]">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Reveal>
+      <dl className="mt-14 grid grid-cols-2 border-t-[3px] border-ink md:mt-20 md:grid-cols-3 xl:grid-cols-6">
+        {about.metrics.map((metric) => (
+          <div key={metric.label} className="flex flex-col gap-2 border-b border-line-bright py-6 pr-4">
+            <dt className="order-2 text-[0.9375rem] font-semibold text-ink-dim">{metric.label}</dt>
+            <dd className="display order-1 m-0 text-[clamp(3rem,5.4vw,4.75rem)]">{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }

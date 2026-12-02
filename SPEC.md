@@ -1,31 +1,32 @@
-# SPEC — Akshay Kalapgar Portfolio v3 "Liquid glass"
+# SPEC — Akshay Kalapgar Portfolio v4 "The Talk Bill"
 
-> v3 (2026-10) replaces v2 "Mission Control" and the v2.1 ThreeUI worlds. The CRT, Sylva and Kage
-> scenes, the scroll-scrubbed film, the trace rail, their posters and the vendored ThreeUI code are
-> all gone; see git history for the v2 spec. No WebGL, no video.
+> v4 (2026-12) replaces v3 "Liquid glass". The glass panels, the drifting colour backdrop, the tilt
+> cards, the magnetic buttons and the per-section rise-and-fade reveals are gone; see git history
+> for the v3 spec. Still no WebGL and no video.
 
-Content comes from `lib/content.ts` — never hardcode copy in components. Colors come from the
-tokens in `app/globals.css` — never put raw hex in components.
+Content comes from `lib/content.ts` — never hardcode copy in components. Colours come from the
+tokens in `app/globals.css` — never put raw hex in components. Product facts live in `PRODUCT.md`;
+the durable design system is recorded in `DESIGN.md`; the home page's direction contract is in
+`.impeccable/surfaces/app-page-tsx.md`.
 
 ## 0. Concept
 
-Akshay is an AI agent engineer, and the page is aimed at AI agent engineering roles. In five seconds a
-hiring manager should see his face, know he builds production agent systems, and reach the proof
-(about, experience, projects, open source) and the résumé or contact. His own apps come last, as a
-bonus.
+Akshay is an AI agent engineer, and the page is aimed at hiring managers for AI agent and
+forward-deployed engineering roles. In five seconds they should see his face, know he builds
+production agent systems, and reach the proof and the résumé or contact.
 
-The look is **Apple-style liquid glass**: calm, premium, iOS-native. A soft luminous ground with
-slowly drifting color fields, layered translucent glass panels on top, and real depth from the
-layering rather than flat cards everywhere. One confident accent. Light first, with a matching dark
-version that follows the visitor's system setting.
+The look is a **lecture bill**: he is billed like a headline speaker. One flat coral field carries
+his name at poster scale beside a full-height portrait, and the page's eight sections are printed
+along the foot of the first screen as a numbered running order, which is also the navigation.
+Below that, every section is a full-width band hanging from a heavy rule. It refuses both the dark
+terminal portfolio and the soft glass hero with floating cards.
 
 ## 1. Stack
 
 - Next.js 16 App Router, `output: 'export'` (static, `images.unoptimized`), React 19, TypeScript strict
 - Tailwind CSS v4, CSS-first (`@theme` in `app/globals.css`, no tailwind.config)
-- framer-motion v12, lenis smooth scroll
-- Fonts via `next/font/google`: **Geist** (display + body, `--font-geist`) and **Geist Mono**
-  (small labels, `--font-geist-mono`)
+- lenis smooth scroll; framer-motion is used only for the nav's scroll position
+- One font via `next/font/google`: **Archivo** variable with the width axis (`--font-archivo`)
 
 ## 2. Design tokens (`app/globals.css`)
 
@@ -34,79 +35,92 @@ them to the semantic utilities components use, so both themes stay in lockstep.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `void` | `#f3f4f8` porcelain | `#0a0d14` deep blue-black | page ground |
-| `raised` / `panel` | `#ffffff` | `#121725` / `#161c2b` | opaque surfaces, glass fallback |
-| `ink` / `ink-dim` / `ink-faint` | `#0b0d12` / `#4a5060` / `#676d7c` | `#eef1f7` / `#aeb4c2` / `#8b92a3` | text (all ≥ 4.5:1 on ground) |
-| `signal` | `#c3402a` coral | `#ff7a60` coral | the one accent: CTAs, eyebrows, active nav |
-| `on-signal` | white | `#170a06` | text on a coral fill |
-| `blue` / `ochre` / `live` | iOS-style blue / ochre / green | lighter tints | status chips and the "open to work" dot only |
-| `line` / `line-bright` | ink at 8% / 14% | white at 8% / 14% | hairlines |
+| `void` | `#f3f4f2` paper | `#141110` | page ground |
+| `raised` | `#ffffff` | `#1e1a18` | status strip, image grounds |
+| `ink` / `ink-dim` / `ink-faint` | `#16100e` / `#4d4541` / `#665d58` | `#f3f4f2` / `#c4bdb8` / `#9a928d` | text (all ≥ 4.5:1 on ground) |
+| `coral` | `#f2583e` | same | the field: hero, mission block, Kind words band, hover inversions |
+| `on-coral` | `#16100e` | same | text and rules on the coral field, in both themes |
+| `signal` | `#b5341d` | `#ff7d66` | coral as small text on the ground (the field colour fails AA there) |
+| `band` / `band-ink` / `band-dim` / `band-line` | `#16100e` / `#f3f4f2` / `#bdb6b1` / `#4a4340` | `#241f1c` / same | the inverse band: running order, case studies, contact, footer |
+| `blue` / `ochre` / `live` | status words | lighter tints | app status labels only |
+| `line` / `line-bright` | ink at 16% / 34% | paper at 16% / 34% | row rules |
 
-The accent is Wingline's coral, darkened in light mode so it passes AA as text and as a button fill.
+No gradients, no blur, no shadows. Corners are square (2px on buttons); the only curves are the
+phone outline around app screenshots and app icons.
 
-**Glass** (`.glass-panel`, `.glass-strong` for dense text, `.glass-nav`, `.glass-overlay`):
-translucent fill (white 58–78% light, `rgba(26,32,48,.55)` dark), `backdrop-filter: blur(22–28px)
-saturate(180%)`, a hairline edge, an inset top highlight and a soft two-layer shadow. Under
-`@supports not (backdrop-filter)` every glass class goes opaque (`raised`) so text never sits on raw
-color fields.
+**Type**: Archivo throughout. `.display` is the poster voice: width 62, weight 900, uppercase,
+line-height 0.88. Text is Archivo at normal width, 17px, line-height 1.55. There is no mono face;
+listings use tabular figures. Body measure stays under about 72 characters.
 
-**Backdrop** (`components/layout/Backdrop.tsx` + `.backdrop` CSS): three blurred radial color fields
-(coral, sky, lavender) drifting over 38–52s, plus faint grain against banding. Fixed, CSS only,
-transform-only animation; static under reduced motion.
+**Fields**: a container on coral takes `.on-coral`; one on the inverse band takes `.on-band`. Those
+classes retheme buttons, links and focus rings inside it.
 
-**Type**: Geist 600 for display with tight tracking (−0.035 to −0.045em), Geist 400/500 body at
-16–17px, line-height 1.6. Geist Mono 11–12px uppercase for section eyebrows and annotations.
+**Motion**: hard cuts and short straight wipes. The hero name wipes up once on load (`.wipe-up`);
+section rules draw in from the left as they enter (`.section-rule`, scroll-driven where supported);
+the phone menu wipes down; hover states invert with no transition. Nothing floats, tilts or follows
+the pointer. `prefers-reduced-motion` removes all of it.
 
-**Motion**: house ease `cubic-bezier(.22,1,.36,1)`; reveals 0.55–0.7s rise + fade; hover 200ms.
-`prefers-reduced-motion` stops the backdrop drift, tile float, parallax, tilt and magnetic pull.
+## 3. Primitives
 
-## 3. Primitives (`components/ui/`)
-
-- `Section` — eyebrow `01 · Apps` + hairline + optional mono annotation, then the H2.
-- `TiltCard` — glass panel with a 6° pointer tilt and an accent-tinted highlight (mouse only).
-- `MagneticButton` — pill CTA: `solid` is the coral fill, `ghost` is a glass pill.
-- `Reveal` — rise + fade on enter.
+- `components/ui/Section` — a band. Header is one line: place in the running order, the title in
+  poster caps, the annotation at the far edge, under a 3px rule. `tone`: `paper`, `coral` or `band`.
+- `components/ui/Button` — square ink block. `solid` is filled, `outline` is ruled.
+- `.bill-row` — a running-order row; inverts to coral on hover, focus or when current.
+- `.rule-row` — a ruled listing row; `.rule-row--hover` inverts to coral on hover or focus.
+- `.link-sweep` — inline link with a coral underline that thickens on hover.
+- `.phone-frame` — plain ruled outline for app screenshots.
 
 ## 4. Page (`app/page.tsx`)
 
-`Backdrop` → `Nav` → Hero → StatusStrip → About (01) → Experience (02) → Projects (03) →
-Open source (04) → Credentials (05) → Testimonials (06) → Apps (07) → Contact (08) → Footer. The section registry (`sections` in
-`lib/content.ts`) drives the numbering and the nav scroll-spy.
+`Nav` → Hero (with the running order) → StatusStrip → About (01) → Experience (02) → case studies
+band → Projects (03) → Open source (04) → Credentials (05) → Kind words (06, coral) → Apps (07) →
+Contact (08, ink band) → Footer. The section registry (`sections` in `lib/content.ts`) drives the
+numbering, the running order and the nav scroll-spy.
 
 ## 5. Sections
 
-- **Hero** — leads with the agent-engineer pitch. A `glass-strong` card holds the status line, the
-  name (the only h1), the role "AI agent engineer. I build agent systems and the apps people use.",
-  the tagline and the CTAs: *See my agent work* (solid, to Experience), *Résumé* (ghost, download),
-  then *Contact* and *Apps* as text links. Beside it on desktop, the portrait in a glass mat
-  (`public/portrait-hero.webp`, a 4:5 crop) with three glass proof chips ("100K+ users · Goldi",
-  "MCP servers", "Claude agents in production") resting on its lower-left edge; it drifts slightly
-  with the pointer and the scroll. Under `lg` the portrait becomes a round avatar inside the card
-  (`public/portrait-avatar.webp`) and the chips sit under the CTAs.
-- **Nav** — transparent at the top, `glass-nav` once scrolled; name on the left, five links, a glass
-  Résumé pill. Mobile: full-screen `glass-overlay` menu with focus trap and `inert` page.
-- **StatusStrip** — one glass readout of key/value pairs (1/2/3 columns).
-- **Apps** — each shipped or in-progress app is a glass **device card**: its real screenshot in a
-  phone bezel on a tinted stage, the icon and name, **status chips** (Beta / In review /
-  In development / Concept — words plus a dot, never color alone) with the literal detail in small
-  type, the pitch, 2–3 check-marked features, platforms, credit where owed, and links. Concepts get
-  one quiet glass row with no screenshot, so nothing is oversold. Status copy is deliberately
-  literal; nothing claims a launch that has not happened.
-- **Experience** — glass cards on a timeline rail; each node's accent ring fades in on view.
-- **About** — first section: bio and mission (7/12) beside the skill cloud (5/12), metrics below.
-  The portrait lives in the hero only.
-- **Contact** — a blurb, then one glass mail card (icon, the address, a coral "Write to me" pill;
-  the whole card is the link), then glass social buttons.
-- **Projects / Open source / Credentials / Testimonials / Footer** — unchanged content, restyled to
-  the tokens above.
-- **404** — the backdrop with one `glass-strong` card and a way home.
-- **OG / Twitter images** — dark ground, coral accent.
+- **Hero** — at `lg` and up it fills the first screen. Left 60%: the coral field with the status
+  line and location, the name (the only h1) in poster caps, the role sentence, the tagline and the
+  two actions: *See my agent work* (solid, to Experience) and *Résumé* (outline, download). Right
+  40%: the portrait at full field height with the three proof tags stacked in its lower right
+  corner. Along the foot: the running order, all eight sections as numbered rows in four columns.
+  Below `lg` the field, the portrait and the running order stack in that order.
+- **Nav** — at the top of the page the running order is the navigation, so on desktop the bar is
+  hidden and on phones only the menu button shows. Past about 60% of the first screen a slim ruled
+  bar appears with the name, five links (the current one underlined in coral) and the résumé link.
+  Phones get a full-screen coral menu with focus trap, scroll lock and `inert` page; it stays
+  mounted and is driven by state.
+- **StatusStrip** — six ruled key/value cells (2 / 3 / 6 columns).
+- **About** — bio at reading size with the mission on a coral block, the skills as a ruled listing
+  beside it, and the six career figures in a full-width grid, one per cell.
+- **Experience** — one ruled row per role: dates, company in poster caps, title, location and an
+  expandable detail list. The current role opens by default.
+- **Case studies** — three ruled columns on the ink band linking to `/work/<slug>/`; a column
+  inverts to coral on hover.
+- **Projects** — the two featured projects with a capture beside the write-up, alternating sides;
+  the rest as ruled rows. Stack is one plain line, links are text.
+- **Open source** — a numbered ledger; rows invert to coral on hover.
+- **Credentials** — two-column ruled list with PDF and Verify links where they exist.
+- **Kind words** — four quotes in two ruled columns on the coral field.
+- **Apps** — one column per app (4 / 2 / 1 across breakpoints): the real screenshot in a phone
+  outline, icon, name, **status** in words (On the App Store / Beta / In review / In development /
+  Concept; colour only reinforces the word) with the literal detail beneath, the pitch, two or
+  three features, platforms, credit where owed, and links. Concepts get one quiet row with no
+  screenshot. Status copy is literal: an app is "On the App Store" only once its listing is live.
+- **Contact** — on the ink band: the headline as the section title, the blurb, the email address
+  as one large link, then *Write to me* and the profile buttons.
+- **Footer** — continues the ink band: copyright, repo credit, profile links, then case studies,
+  privacy and `/llms.txt`.
+- **Subpages** — `/work`, `/work/<slug>` and the privacy policy share the tokens, the ruled rows
+  and `SubpageHeader`. The 404 is a full coral screen with the number at poster scale.
+- **OG / Twitter images** — still the v3 artwork (dark ground, coral accent); not yet redrawn.
 
 ## 6. Accessibility & performance floor
 
-- One h1. Sections h2, cards h3. Visible coral focus ring everywhere; touch targets ≥ 44px.
-- Text contrast ≥ 4.5:1 in both themes, including on glass (glass fills are dense enough that the
-  fields behind never drop contrast).
+- One h1. Sections h2, entries h3. Visible 3px focus ring everywhere (ink on paper, ink on coral,
+  coral on the ink band); touch targets ≥ 44px.
+- Text contrast ≥ 4.5:1 in both themes. Coral is a field colour: small text on the ground uses
+  `signal`, never `coral`.
 - All images: WebP where we control them, width/height set, `loading="lazy"` below the fold,
   descriptive alt. External links: `target="_blank" rel="noopener noreferrer"`.
 - No WebGL, no video, no third-party UI libs. Target Lighthouse mobile ≥ 90.
@@ -121,10 +135,10 @@ Open source (04) → Credentials (05) → Testimonials (06) → Apps (07) → Co
 ## 8. What not to do
 
 - No raw hex in components (exceptions: OG image generators, which can't read CSS).
-- No gradient text, no purple-to-cyan AI gradients, no emoji icons.
+- No gradients, glass, blur or shadows. No cards: structure is bands and ruled rows.
+- No small label above a heading. The section number sits on the heading's own line.
 - No theme toggle — the system setting decides.
-- A higher-quality film or scene can come back later, but only as an optional layer on top of
-  this system, never as a replacement for the glass.
+- No pointer-following, tilt or float effects, and no identical entrance on every section.
 
 ## 9. SEO and case studies
 
@@ -137,5 +151,5 @@ Open source (04) → Credentials (05) → Testimonials (06) → Apps (07) → Co
   Problem / Approach / Architecture / Results sections. Claims come only from `lib/content.ts` and
   the résumé; where those stop, stay high level.
 - Subpages use `SubpageHeader`, not the scroll-spy `Nav`. Internal page links use `next/link`.
-- Content that carries links or the LCP never starts at opacity 0 (no scroll reveal on the
-  case-study cards; the hero rises by position only).
+- Content that carries links or the LCP never starts hidden. The one exception is the hero name's
+  half-second wipe on load.
