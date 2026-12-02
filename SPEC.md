@@ -121,10 +121,14 @@ Behaviour:
   page load, skipped under reduced motion and cancelled the moment the pointer enters.
 - The wrapper has `cursor: none` while the lens is open on a fine pointer (the ring is the cursor).
 
-A twin is a three-ink print (ink, coral, white) of its source. The portrait's twin keeps the
-photo's polarity. Screenshot twins are made in the **opposite polarity** (a light screen gets a
-dark print, a dark screen a light one), because a same-polarity print of a flat UI is nearly
-invisible through the lens.
+A twin is a **thermal rendering** of its source: the picture's brightness mapped through the
+"inferno" ramp (black, violet, coral, yellow), smooth and continuous. The first version used a
+three-colour threshold print, which the owner rejected as blotchy ("hover effect isnt looking
+good ... make sthg flashy underneath"); do not go back to hard thresholds. Light screenshots are
+inverted before mapping, so every twin has a dark ground with glowing highlights. The portrait
+twin is rendered at twice the source's pixel size for smooth gradients; `Lens` registers the two
+by box and object-fit, not by pixel size. Regenerate with ffmpeg:
+`format=gray[,negate],eq=contrast=1.3,format=gbrp,pseudocolor=preset=inferno`.
 
 Print twins already exist in `public/print/` with the same basenames as their sources:
 `portrait-hero`, `devdiagrams`, `screenshot`, `wingline-screen`, `mafia-night-screen`,
