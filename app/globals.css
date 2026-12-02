@@ -325,6 +325,12 @@ h1, h2, h3 { text-wrap: balance; }
   clip-path: circle(0 at 50% 50%);
 }
 
+/* The scene drawn over the hero's twin is all motion, so it goes entirely
+   when the visitor asks for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .agent-scene { display: none; }
+}
+
 /* ------------------------- Sheet furniture ------------------------ */
 
 /* Crop marks: an L just outside each corner of a framed picture. */

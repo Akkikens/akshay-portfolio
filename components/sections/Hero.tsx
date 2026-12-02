@@ -1,4 +1,5 @@
-import { hero, status } from "@/lib/content";
+import { about, hero, status } from "@/lib/content";
+import AgentScene from "@/components/motion/AgentScene";
 import Button from "@/components/ui/Button";
 import Lens from "@/components/motion/Lens";
 import Frame, { FrameCaption } from "@/components/ui/Frame";
@@ -6,6 +7,9 @@ import { FRAME_START } from "@/lib/frames";
 
 /** The status line above the name already says this one. */
 const facts = status.filter((item) => item.key !== "STATUS");
+
+/** The agent skills that orbit him under the lens. */
+const sceneLabels = about.skillGroups[0].skills.slice(0, 4);
 
 const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
@@ -114,9 +118,10 @@ export default function Hero() {
                   alt={hero.portrait.alt}
                   width={hero.portrait.width}
                   height={hero.portrait.height}
-                  size={220}
+                  size={260}
                   priority
                   hint
+                  scene={<AgentScene labels={sceneLabels} companion={hero.proof[2]} />}
                   className="aspect-[4/5] bg-raised"
                   imgClassName="object-cover object-[50%_22%]"
                 />

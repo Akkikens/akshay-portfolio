@@ -58,6 +58,8 @@ type LensProps = {
   aspect?: string;
   /** Shared by the picture and its twin so they register: object-fit, object-position. */
   imgClassName?: string;
+  /** Drawn over the twin and revealed with it, e.g. the hero's agent scene. */
+  scene?: React.ReactNode;
 };
 
 /**
@@ -78,6 +80,7 @@ export default function Lens({
   className = "",
   imgClassName = "",
   aspect,
+  scene,
 }: LensProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const twinRef = useRef<HTMLImageElement>(null);
@@ -300,19 +303,25 @@ export default function Lens({
         draggable={false}
         className={plainImg}
       />
-      <motion.img
-        ref={twinRef}
-        src={under}
-        alt=""
+      {/* Everything the lens reveals: the twin, and any scene drawn over it. */}
+      <motion.div
         aria-hidden="true"
-        width={width}
-        height={height}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        draggable={false}
         style={{ clipPath: clip }}
-        className={`lens-twin pointer-events-none ${plainImg}`}
-      />
+        className="lens-twin pointer-events-none absolute inset-0"
+      >
+        <img
+          ref={twinRef}
+          src={under}
+          alt=""
+          width={width}
+          height={height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          draggable={false}
+          className={plainImg}
+        />
+        {scene}
+      </motion.div>
       <motion.span
         aria-hidden="true"
         style={{ width: size, height: size, x: ringX, y: ringY, scale: ringScale }}
