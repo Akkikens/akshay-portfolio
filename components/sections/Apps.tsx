@@ -61,7 +61,7 @@ function AppPanel({ app }: { app: App }) {
 
       <div className="flex min-w-0 flex-col gap-4">
         <p className="max-w-[65ch]">{app.description}</p>
-        <ul className="max-w-[65ch] list-disc space-y-1 pl-5 marker:text-coral">
+        <ul className="max-w-[65ch] list-disc space-y-1 pl-5 marker:text-accent">
           {app.highlights.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -91,7 +91,7 @@ const SPRING = {
 
 /**
  * The four product screens as a tablist, bottom-aligned on the band: the
- * selected one wide under a coral outline, the rest narrower and dimmed.
+ * selected one wide under a accent outline, the rest narrower and dimmed.
  * Below md, an equal-width snap scroller where a tap selects.
  */
 function AppBrowser({ products }: { products: App[] }) {
@@ -134,7 +134,7 @@ function AppBrowser({ products }: { products: App[] }) {
                       height={app.screen.height}
                       size={150}
                       className={`aspect-[9/16] w-full touch-pan-x rounded-[22px] border border-line-bright bg-raised ${
-                        isSelected ? "outline-2 outline-offset-[6px] outline-coral" : ""
+                        isSelected ? "outline-2 outline-offset-[6px] outline-accent" : ""
                       }`}
                       imgClassName={`object-cover ${app.screen.focus === "bottom" ? "object-bottom" : "object-top"}`}
                     />

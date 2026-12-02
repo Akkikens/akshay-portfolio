@@ -3,7 +3,7 @@ import Link from "next/link";
 
 /**
  * Ruled columns linking to the /work/ case studies, used on the homepage and
- * on /work/. On hover the title takes the coral underline; nothing inverts.
+ * on /work/. On hover the title takes the accent underline; nothing inverts.
  * Internal links, visible in the static HTML from the first paint.
  * `columns` sets the breakpoint where the list splits into columns, since
  * the homepage body column is narrower than /work/.
@@ -26,7 +26,7 @@ export default function CaseStudyCards({
             <span className="t-note text-ink-faint">
               {study.org} · {study.period}
             </span>
-            <span className="t-h3 decoration-coral decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
+            <span className="t-h3 decoration-accent decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
               {study.title}
             </span>
             <span className="text-ink-dim">{study.description}</span>

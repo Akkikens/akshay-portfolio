@@ -10,7 +10,7 @@ type ButtonProps = {
 };
 
 /**
- * The page's action: an 8px-cornered block. `solid` is the coral primary,
+ * The page's action: an 8px-cornered block. `solid` is the accent primary,
  * `outline` the ruled secondary. Colours adapt to the band in CSS (`.on-band`).
  */
 export default function Button({

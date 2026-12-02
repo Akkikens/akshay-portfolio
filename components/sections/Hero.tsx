@@ -20,7 +20,7 @@ function Scribble() {
       aria-hidden
       viewBox="0 0 600 40"
       fill="none"
-      className="scribble mt-2 block h-auto w-full overflow-visible text-coral"
+      className="scribble mt-2 block h-auto w-full overflow-visible text-accent"
     >
       <path
         pathLength={1}

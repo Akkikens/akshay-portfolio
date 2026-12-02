@@ -185,7 +185,7 @@ export default function Nav() {
                     href={`#${item.id}`}
                     aria-current={isActive ? "true" : undefined}
                     className={`t-note inline-flex items-center border-b-2 pt-0.5 font-[550] ${
-                      isActive ? "border-coral text-ink" : "border-transparent text-ink-dim hover:text-ink"
+                      isActive ? "border-accent text-ink" : "border-transparent text-ink-dim hover:text-ink"
                     }`}
                   >
                     {item.nav}
@@ -250,7 +250,7 @@ export default function Nav() {
                 aria-current={isActive ? "true" : undefined}
                 onClick={closeMenu}
                 className={`t-h2 flex items-baseline border-t border-line-bright py-4 last-of-type:border-b ${
-                  isActive ? "underline decoration-coral decoration-2 underline-offset-[0.2em]" : ""
+                  isActive ? "underline decoration-accent decoration-2 underline-offset-[0.2em]" : ""
                 }`}
               >
                 {item.nav}
