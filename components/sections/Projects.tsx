@@ -1,17 +1,18 @@
 import Section from "@/components/ui/Section";
+import Lens from "@/components/motion/Lens";
 import { sectionById, projects, type Project } from "@/lib/content";
 
 const section = sectionById("projects");
 
 /** Tech as one plain line; the stack is a fact, not a row of badges. */
 function TechLine({ tech }: { tech: string[] }) {
-  return <p className="text-[0.9375rem] font-semibold text-ink-faint">{tech.join(" / ")}</p>;
+  return <p className="t-note text-ink-faint">{tech.join(" / ")}</p>;
 }
 
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.github && !project.live) return null;
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-1 font-bold">
+    <div className="flex flex-wrap gap-x-6 font-semibold">
       {project.github ? (
         <a
           href={project.github}
@@ -38,30 +39,29 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-/** Featured projects: a capture at full column width beside the write-up, alternating sides. */
+/** A featured project: the capture through the lens beside the write-up, alternating sides. */
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
   const reversed = index % 2 === 1;
 
   return (
-    <article className="rule-row grid items-start gap-x-11 gap-y-6 py-9 md:grid-cols-2 md:py-11">
+    <article className="entry grid items-start gap-x-10 gap-y-6 lg:grid-cols-12">
       {project.image ? (
-        <div className={`curtain overflow-hidden border border-ink ${reversed ? "md:order-2" : ""}`}>
-          <img
-            src={project.image.src}
-            width={project.image.width}
-            height={project.image.height}
-            loading="lazy"
-            alt={`${project.name} screenshot`}
-            className="block aspect-video h-auto w-full object-cover"
-          />
-        </div>
+        <Lens
+          src={project.image.src}
+          under={project.image.print}
+          alt={`${project.name} screenshot`}
+          width={project.image.width}
+          height={project.image.height}
+          className={`aspect-video rounded-[10px] border border-line-bright bg-raised lg:col-span-7 ${
+            reversed ? "lg:order-2" : ""
+          }`}
+          imgClassName="object-cover"
+        />
       ) : null}
 
-      <div className="flex flex-col gap-4">
-        <h3 className="text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.12] tracking-[-0.02em]">
-          {project.name}
-        </h3>
-        <p className="max-w-[64ch] text-ink-dim">{project.description}</p>
+      <div className="flex flex-col gap-3 lg:col-span-5">
+        <h3 className="t-h3">{project.name}</h3>
+        <p>{project.description}</p>
         <TechLine tech={project.tech} />
         <ProjectLinks project={project} />
       </div>
@@ -69,15 +69,13 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   );
 }
 
-/** The rest: one ruled row each. */
-function ProjectRow({ project }: { project: Project }) {
+/** The rest: h3, description, stack and links under a rule. */
+function ProjectEntry({ project }: { project: Project }) {
   return (
-    <article className="rule-row grid gap-x-9 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">
-      <h3 className="text-[1.25rem] font-bold leading-[1.2] tracking-[-0.01em]">{project.name}</h3>
-      <div className="flex flex-col gap-2">
-        <p className="max-w-[64ch] text-ink-dim">{project.description}</p>
-        <TechLine tech={project.tech} />
-      </div>
+    <article className="rule-row flex flex-col gap-3 pb-8 pt-6">
+      <h3 className="t-h3">{project.name}</h3>
+      <p>{project.description}</p>
+      <TechLine tech={project.tech} />
       <ProjectLinks project={project} />
     </article>
   );
@@ -88,13 +86,15 @@ export default function Projects() {
   const rest = projects.filter((project) => !project.featured);
 
   return (
-    <Section {...section}>
-      <div className="border-b border-line-bright">
+    <Section id={section.id} title={section.title}>
+      <div className="flex flex-col gap-16">
         {featured.map((project, i) => (
           <FeaturedProject key={project.name} project={project} index={i} />
         ))}
+      </div>
+      <div className="mt-16 grid gap-x-10 xl:grid-cols-2">
         {rest.map((project) => (
-          <ProjectRow key={project.name} project={project} />
+          <ProjectEntry key={project.name} project={project} />
         ))}
       </div>
     </Section>

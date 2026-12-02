@@ -1,170 +1,261 @@
-# SPEC — Akshay Kalapgar Portfolio v4 "The Talk Bill"
+# SPEC — Akshay Kalapgar Portfolio v5 "Proof Sheet"
 
-> v4 (2026-12) replaces v3 "Liquid glass". The glass panels, the drifting colour backdrop, the tilt
-> cards, the magnetic buttons and the per-section rise-and-fade reveals are gone; see git history
-> for the v3 spec. Still no WebGL and no video.
+> v5 (2026-12) replaces v4 "The Talk Bill". The coral hero field, the condensed all-caps display
+> type, the numbered section headers, the running order, the ticker, the pinned hero, the count-up
+> figures and the full-width footer name are all gone; see git history for the v4 spec.
 
 Content comes from `lib/content.ts` — never hardcode copy in components. Colours come from the
-tokens in `app/globals.css` — never put raw hex in components. Product facts live in `PRODUCT.md`;
-the durable design system is recorded in `DESIGN.md`; the home page's direction contract is in
-`.impeccable/surfaces/app-page-tsx.md`.
+tokens in `app/globals.css` — never put raw hex in components. Product facts live in `PRODUCT.md`.
 
-## 0. Concept
+## 0. Why v5 exists
 
-Akshay is an AI agent engineer, and the page is aimed at hiring managers for AI agent and
-forward-deployed engineering roles. In five seconds they should see his face, know he builds
-production agent systems, and reach the proof and the résumé or contact.
+The owner's verdict on v4, in his words: it "looks like claude has made my portfolio", "i dont see
+readability", "theres huge numbers", "nthg special". v4 failed because every element was
+poster-sized, so nothing had priority and the reading text was an afterthought; because flat colour
+plus heavy condensed caps is a recognisable machine default; and because the design was made of
+type tricks instead of his own pictures.
 
-The look is a **lecture bill**: he is billed like a headline speaker. One flat coral field carries
-his name at poster scale beside a full-height portrait, and the page's eight sections are printed
-along the foot of the first screen as a numbered running order, which is also the navigation.
-Below that, every section is a full-width band hanging from a heavy rule. It refuses both the dark
-terminal portfolio and the soft glass hero with floating cards.
+v5 answers each point:
 
-## 1. Stack
+1. **Readable first.** Sentence-case headings at modest sizes, 18px body text in full-strength ink,
+   a 65-character measure, and exactly one large thing per screen.
+2. **Built on his pictures.** The portrait, the project captures and the app screens are the
+   largest objects on the page. Type serves them.
+3. **One signature interaction.** Every picture has a second version printed underneath it. Moving
+   the pointer over a picture slides a round lens across it that shows the print (§4). This is the
+   memorable thing; nothing else competes with it.
 
-- Next.js 16 App Router, `output: 'export'` (static, `images.unoptimized`), React 19, TypeScript strict
-- Tailwind CSS v4, CSS-first (`@theme` in `app/globals.css`, no tailwind.config)
-- lenis smooth scroll; framer-motion is used only for the nav's scroll position
-- One font via `next/font/google`: **Archivo** variable with the width axis (`--font-archivo`)
+## 1. Concept
 
-## 2. Design tokens (`app/globals.css`)
+A photographer's **proof sheet**: a clean white sheet of frames with short notes beside them, and
+a loupe you slide over a frame to look closer. Calm, precise, obviously hand-arranged. The page is
+aimed at hiring managers for AI agent engineering roles (see `PRODUCT.md`): in five seconds they
+see his face, read what he does in one sentence, and can reach the work, the résumé and contact.
 
-Raw values live in `:root` (light) and `@media (prefers-color-scheme: dark)`; `@theme inline` maps
-them to the semantic utilities components use, so both themes stay in lockstep.
+Refuse on sight: all-caps display type, any text larger than the hero name, numbered section
+headers, small tracked uppercase labels above headings, cards with shadows, glass, gradients,
+coloured full-width bands, pills, emoji, marquee tickers, counters that animate.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `void` | `#ffffff` | `#0b0c0e` | page ground |
-| `raised` | `#f2f3f5` | `#17191c` | status strip, image grounds |
-| `ink` / `ink-dim` / `ink-faint` | `#0d0e10` / `#43474e` / `#5d626b` | `#ffffff` / `#c3c7cd` / `#949aa3` | text (all ≥ 4.5:1 on ground) |
-| `coral` | `#f2583e` | same | the field: hero, mission block, Kind words band, hover inversions |
-| `on-coral` | `#0d0e10` | same | text and rules on the coral field, in both themes |
-| `signal` | `#b5341d` | `#ff7d66` | coral as small text on the ground (the field colour fails AA there) |
-| `band` / `band-ink` / `band-dim` / `band-line` | `#0d0e10` / `#ffffff` / `#b9bdc4` / `#3d4148` | `#1a1c20` / same | the inverse band: running order, case studies, contact, footer |
+## 2. Stack (unchanged)
 
-The neutrals are deliberately untinted: pure white and a cool near-black. A warm off-white ground
-beside coral reads as another product's palette, so do not warm them up.
-| `blue` / `ochre` / `live` | status words | lighter tints | app status labels only |
-| `line` / `line-bright` | ink at 16% / 34% | paper at 16% / 34% | row rules |
+Next.js 16 App Router, static export, React 19, TypeScript strict, Tailwind v4 CSS-first
+(`@theme` in `app/globals.css`), framer-motion 12, lenis. No new dependencies.
 
-No gradients, no blur, no shadows. Corners are square (2px on buttons); the only curves are the
-phone outline around app screenshots and app icons.
+## 3. Tokens and type (`app/globals.css`)
 
-**Type**: Archivo throughout. `.display` is the poster voice: width 62, weight 900, uppercase,
-line-height 0.88. Text is Archivo at normal width, 17px, line-height 1.55. There is no mono face;
-listings use tabular figures. Body measure stays under about 72 characters.
+Keep the existing neutral tokens exactly as they are on `main` (`void` `#ffffff` / `#0b0c0e`,
+`raised`, `ink`, `ink-dim`, `ink-faint`, `signal`, `coral`, `on-coral`, `band*`, `line`,
+`line-bright`, `blue`, `ochre`, `live`). Light and dark both ship and follow the system setting.
 
-**Fields**: a container on coral takes `.on-coral`; one on the inverse band takes `.on-band`. Those
-classes retheme buttons, links and focus rings inside it.
+**Coral is now a mark, not a field.** It is used only for: the primary button fill, the lens ring,
+the underline on links, the current-item marker in the nav, list markers, and focus rings on dark
+grounds. No coral backgrounds larger than a button. `.on-coral` survives only for the button.
 
-**Motion**: straight wipes and scroll choreography; hover states still invert as hard cuts.
-- *Load*: the hero builds itself in order in CSS: the coral field draws across, the portrait is
-  unveiled while the picture settles, the name rises line by line, the copy and proof tags settle,
-  and the running order prints row by row.
-- *Pin*: on screens at least 1024px wide and 860px tall the hero is sticky and the rest of the
-  page slides up over it while it eases back and darkens (`.hero-pin`, `Hero.tsx`).
-- *Scroll-scrubbed* (CSS `animation-timeline: view()`, finished state where unsupported): section
-  rules draw in, listing rows rise, project captures are unveiled (`.curtain`), phone screens
-  travel at different speeds (`.lift`), and the name fills the footer as the page ends (`.finale`).
-- *On arrival*: section titles rise word by word (`components/motion/Words`), the six career
-  figures count up (`components/motion/CountUp`).
-- *Ticker*: one line of poster caps under the status strip that drifts and takes speed and
-  direction from the scroll (`components/motion/Ticker`); decorative and `aria-hidden`.
-- A coral line along the nav bar shows scroll progress.
-Text is always in the server HTML; components only hide it after mount when it is still below the
-fold. Nothing follows the pointer. `prefers-reduced-motion` removes all of it.
+**Font.** Replace Archivo with **Schibsted Grotesk** via `next/font/google` (variable, weights
+400 to 900, `--font-sans`). One family for everything. Remove the `.display` class and every use
+of it.
 
-## 3. Primitives
+**Type scale** (rem, weight, line-height, tracking). Nothing outside this list:
 
-- `components/ui/Section` — a band. Header is one line: place in the running order, the title in
-  poster caps, the annotation at the far edge, under a 3px rule. `tone`: `paper`, `coral` or `band`.
-- `components/ui/Button` — square ink block. `solid` is filled, `outline` is ruled.
-- `.bill-row` — a running-order row; inverts to coral on hover, focus or when current.
-- `.rule-row` — a ruled listing row; `.rule-row--hover` inverts to coral on hover or focus.
-- `.link-sweep` — inline link with a coral underline that thickens on hover.
-- `.phone-frame` — plain ruled outline for app screenshots.
+| Role | Size | Weight | LH | Tracking | Used for |
+|---|---|---|---|---|---|
+| name | `clamp(2.75rem, 6vw, 5rem)` | 700 | 1.0 | -0.035em | the h1 only |
+| h2 | `clamp(1.75rem, 3vw, 2.5rem)` | 700 | 1.1 | -0.025em | section titles |
+| h3 | `1.375rem` | 650 | 1.2 | -0.015em | entry titles (company, project, app) |
+| lead | `clamp(1.25rem, 1.8vw, 1.5rem)` | 450 | 1.4 | -0.01em | hero role, first About paragraph |
+| body | `1.125rem` | 400 | 1.6 | 0 | all running text, in `ink` (not `ink-dim`) |
+| note | `0.9375rem` | 500 | 1.45 | 0 | captions, dates, stack lines, in `ink-faint` |
+| figure | `1.75rem` | 700 | 1.1 | -0.02em | the six career figures |
 
-## 4. Page (`app/page.tsx`)
+All sentence case. No `text-transform: uppercase` anywhere (the registry's annotation strings are
+stored in capitals; do not render annotations at all in v5). Tabular figures are **off** on body
+text: in Schibsted Grotesk the feature also widens full stops and commas ("Next .js"). Body measure
+capped at `65ch`. `text-wrap: balance` on headings, `pretty` on paragraphs.
 
-`Nav` → Hero (with the running order) → StatusStrip → About (01) → Experience (02) → case studies
-band → Projects (03) → Open source (04) → Credentials (05) → Kind words (06, coral) → Apps (07) →
-Contact (08, ink band) → Footer. The section registry (`sections` in `lib/content.ts`) drives the
-numbering, the running order and the nav scroll-spy.
+**Layout.** One container: `max-w-[76rem]`, gutters 20px / 40px. Sections are separated by
+whitespace (`py-20 md:py-28`) and a single 1px `line-bright` rule above each section title, not by
+coloured bands. The only non-white band is the footer + contact, on `band`. Corner radius: 10px on
+pictures, 8px on buttons, 0 elsewhere. No shadows.
 
-## 5. Sections
+**Section header** (`components/ui/Section.tsx`): a 1px rule, then a two-column row on `md+`:
+the h2 on the left in a fixed `16rem` column, the section body on the right. Below `md` the h2
+sits above the body. No number, no annotation. Keep the `id`, `scroll-mt` and the `tone` prop
+signature only if still needed; `tone` may be removed.
 
-- **Hero** — at `lg` and up it fills the first screen. Left 60%: the coral field with the status
-  line and location, the name (the only h1) in poster caps, the role sentence, the tagline and the
-  two actions: *See my agent work* (solid, to Experience) and *Résumé* (outline, download). Right
-  40%: the portrait at full field height with the three proof tags stacked in its lower right
-  corner. Along the foot: the running order, all eight sections as numbered rows in four columns.
-  Below `lg` the field, the portrait and the running order stack in that order.
-- **Nav** — at the top of the page the running order is the navigation, so on desktop the bar is
-  hidden and on phones only the menu button shows. Past about 60% of the first screen a slim ruled
-  bar appears with the name, five links (the current one underlined in coral) and the résumé link.
-  Phones get a full-screen coral menu with focus trap, scroll lock and `inert` page; it stays
-  mounted and is driven by state.
-- **StatusStrip** — six ruled key/value cells (2 / 3 / 6 columns).
-- **About** — bio at reading size with the mission on a coral block, the skills as a ruled listing
-  beside it, and the six career figures in a full-width grid, one per cell.
-- **Experience** — one ruled row per role: dates, company in poster caps, title, location and an
-  expandable detail list. The current role opens by default.
-- **Case studies** — three ruled columns on the ink band linking to `/work/<slug>/`; a column
-  inverts to coral on hover.
-- **Projects** — the two featured projects with a capture beside the write-up, alternating sides;
-  the rest as ruled rows. Stack is one plain line, links are text.
-- **Open source** — a numbered ledger; rows invert to coral on hover.
-- **Credentials** — two-column ruled list with PDF and Verify links where they exist.
-- **Kind words** — four quotes in two ruled columns on the coral field.
-- **Apps** — one column per app (4 / 2 / 1 across breakpoints): the real screenshot in a phone
-  outline, icon, name, **status** in words (On the App Store / Beta / In review / In development /
-  Concept; colour only reinforces the word) with the literal detail beneath, the pitch, two or
-  three features, platforms, credit where owed, and links. Concepts get one quiet row with no
-  screenshot. Status copy is literal: an app is "On the App Store" only once its listing is live.
-- **Contact** — on the ink band: the headline as the section title, the blurb, the email address
-  as one large link, then *Write to me* and the profile buttons.
-- **Footer** — continues the ink band: copyright, repo credit, profile links, then case studies,
-  privacy and `/llms.txt`.
-- **Subpages** — `/work`, `/work/<slug>` and the privacy policy share the tokens, the ruled rows
-  and `SubpageHeader`. The 404 is a full coral screen with the number at poster scale.
-- **OG / Twitter images** — still the v3 artwork (dark ground, coral accent); not yet redrawn.
+## 4. The lens (signature interaction)
 
-## 6. Accessibility & performance floor
+`components/motion/Lens.tsx`, a client component:
 
-- One h1. Sections h2, entries h3. Visible 3px focus ring everywhere (ink on paper, ink on coral,
-  coral on the ink band); touch targets ≥ 44px.
-- Text contrast ≥ 4.5:1 in both themes. Coral is a field colour: small text on the ground uses
-  `signal`, never `coral`.
-- All images: WebP where we control them, width/height set, `loading="lazy"` below the fold,
-  descriptive alt. External links: `target="_blank" rel="noopener noreferrer"`.
-- No WebGL, no video, no third-party UI libs. Target Lighthouse mobile ≥ 90.
+```tsx
+<Lens
+  src="/portrait-hero.webp"         // the picture
+  under="/print/portrait-hero.webp" // its print twin, same pixel size
+  alt="…" width={597} height={746}
+  size={220}                         // lens diameter in px, default 220; 150 for phone screens
+  priority                           // eager + fetchPriority high (hero only)
+  className="…" imgClassName="…"     // imgClassName carries object-fit / object-position
+/>
+```
 
-## 7. Copy rules
+Behaviour:
+
+- Renders the picture as a normal `<img>` (server HTML, real `alt`, width/height set). The print
+  twin is a second, `aria-hidden`, absolutely positioned `<img>` with the **same box and the same
+  object-fit / object-position**, so the two register exactly. It is clipped by
+  `clip-path: circle(var(--r) at var(--x) var(--y))`.
+- On `pointerenter` with a fine pointer the radius springs from 0 to `size/2`; the centre follows
+  the pointer through a spring (`stiffness 260, damping 28, mass 0.6`) so the lens trails slightly
+  and settles; on `pointerleave` the radius springs back to 0. Drive `--x`, `--y`, `--r` from
+  framer-motion motion values with `useMotionTemplate` or by setting CSS variables in a
+  `useMotionValueEvent` handler; never set React state per pointer move.
+- A 2px coral ring is drawn at the lens edge (a separate absolutely positioned element moved with
+  the same motion values, `pointer-events: none`).
+- Touch and coarse pointers: `pointerdown` + drag moves the lens under the finger
+  (`touch-action: pan-y` on the wrapper so vertical scrolling still works); it closes on release.
+- The print twin is `loading="lazy"` and is not requested until the picture is near the viewport,
+  except in the hero where it is preloaded.
+- `prefers-reduced-motion`: no spring; the lens appears at the pointer immediately and follows it
+  1:1. It is still available, because it is user-initiated.
+- The first time the hero portrait is on screen, the lens runs one **hint pass**: it opens at the
+  lower left, travels along a shallow arc to the face over 1.6s, holds 0.4s and closes. Once per
+  page load, skipped under reduced motion and cancelled the moment the pointer enters.
+- The wrapper has `cursor: none` while the lens is open on a fine pointer (the ring is the cursor).
+
+A twin is a three-ink print (ink, coral, white) of its source. The portrait's twin keeps the
+photo's polarity. Screenshot twins are made in the **opposite polarity** (a light screen gets a
+dark print, a dark screen a light one), because a same-polarity print of a flat UI is nearly
+invisible through the lens.
+
+Print twins already exist in `public/print/` with the same basenames as their sources:
+`portrait-hero`, `devdiagrams`, `screenshot`, `wingline-screen`, `mafia-night-screen`,
+`liftspark-screen`, `spark-studio-screen` (all `.webp`). Add an optional `print` field next to each
+image in `lib/content.ts` (`hero.portrait.print`, `Project.image.print`, `App.screen.print`) and
+fill it in; components pass it to `Lens` and fall back to a plain `<img>` when it is absent.
+
+Use `Lens` on: the hero portrait, both featured project captures, the four app screens, and the
+tall phone image on `/work/wingline/` (via its `App`/case-study image if a twin exists).
+
+## 5. Page (`app/page.tsx`)
+
+`Nav` → Hero → About → Experience → Case studies → Projects → Open source → Credentials →
+Kind words → Apps → Contact → Footer. Same eight registry sections, same order, same copy. Remove
+`StatusStrip` as a separate band (its facts move into the hero, below) and delete `Ticker`,
+`CountUp`, `Words` and the `.hero-*`, `.bill-row`, `.finale`, `.ticker*`, `.words*`, `.curtain`,
+`.lift` styles. Remove the sticky hero and the `z-10` wrapper around the rest of the page.
+
+### Nav (`components/layout/Nav.tsx`)
+
+Always visible. A 64px bar, `void` background, 1px `line` rule beneath once scrolled past 8px.
+Left: the name (h3 weight, links to `#top`). Centre/right on `md+`: the five nav links in `note`
+size at weight 550, `ink-dim`, the current one in `ink` with a 2px coral underline; then the résumé
+link as a small outline button. Keep the existing scroll-spy logic, the phone menu's focus trap,
+scroll lock, `inert` handling and the always-mounted pattern exactly; restyle the phone menu as a
+`void` sheet with the links at h2 size in sentence case. Drop the scroll-progress line.
+
+### Hero (`components/sections/Hero.tsx`)
+
+`min-h` is content-driven, with `pt-32 pb-20` (`md`). Two columns on `lg+`, 7fr / 5fr, top
+aligned, 64px gap; stacked below `lg` with the portrait second.
+
+- Left column: the status line as a `note` with an 8px static `live` dot; the h1 (first and last
+  name on one line where it fits, `text-wrap: balance`); the role sentence at `lead` size in `ink`;
+  the tagline at `body` size in `ink-dim`, max `52ch`; the two actions (*See my agent work* solid
+  coral, *Résumé* outline); then the status facts from `status` as a compact two-column definition
+  list in `note` size under a 1px rule (keys in `ink-faint` as written in the registry but rendered
+  in sentence case via CSS `text-transform: lowercase` + `::first-letter` uppercase, values in
+  `ink`). Skip the `STATUS` row; the status line above already says it.
+- Right column: the portrait through `Lens` (`priority`, size 220), aspect 4:5, radius 10px, with
+  a one-line caption beneath in `note`: the three `hero.proof` items joined with " · ".
+
+### Sections
+
+Each uses the two-column `Section` (§3). Inside the body column:
+
+- **About** — first paragraph at `lead`, the rest at `body`, measure 65ch. The mission as a plain
+  paragraph introduced by a bold run-in "Mission." (no box). The six figures as a 3 × 2 grid
+  (2 × 3 on phones) of `figure` + `note` label, separated by 1px rules, no animation. The skill
+  groups as a definition list: group name (sentence case via the same CSS as above) in `note`
+  weight 650, skills as one comma-separated line at `body` size in `ink-dim`.
+- **Experience** — one entry per job, 1px rule between. Row 1: company (h3, linked when it has a
+  URL) and, right-aligned, the period in `note`. Row 2: title and location in `note`. Then the
+  bullets: the current role's are open; the others sit behind the existing accessible
+  show/hide control (keep `inert`, `aria-expanded`, the grid-rows transition). Bullets at `body`
+  size, `list-disc`, coral markers, measure 65ch.
+- **Case studies** — stays between Experience and Projects, as a `Section`-styled block titled
+  "How the agent work was built" (keep the `aria-labelledby` id). Three columns of: org and period
+  in `note`, title at h3, description at `body` in `ink-dim`, and the "Read the … case study" link.
+  White ground, 1px rule above each column. Hover: the title takes the coral underline; no
+  background inversion.
+- **Projects** — the two featured projects each get a full-width row: the capture through `Lens`
+  (aspect 16:9, radius 10px, 1px `line-bright` border) at 7/12, the write-up at 5/12 (h3,
+  description at `body`, stack line in `note`, *Source* / *Live* links), alternating sides. The
+  remaining four as a two-column list of h3 + description + stack + links, 1px rule above each.
+- **Open source** — three entries, same pattern as the remaining projects but single column:
+  h3 link, organisation in `note`, description at `body`, stack in `note`. No numbers.
+- **Credentials** — the existing two-column ruled list, at `body` size with issuer in `note`.
+- **Kind words** — white ground. Two columns of quotes at `body` size in `ink`, each with a 1px
+  rule above and the author (weight 650) and role in `note` below. No quote glyphs.
+- **Apps** — one product per row (a 2 × 2 grid left too little room for text beside the screen);
+  each row is the phone screen through `Lens` (width 11rem, aspect 9:16, radius 22px, 1px `line-bright`
+  border, size 150) beside the text: icon 40px + name (h3), kind in `note`, the status word
+  (keep the `CHIP` wording and colours, rendered as plain coloured text at weight 650, no box)
+  with the status detail in `note`, description at `body`, the highlights as a short `list-disc`,
+  platforms and credit in `note`, links as buttons. The concept gets one ruled row below, as now.
+- **Contact** — on `band`: the headline at h2 size, the blurb at `body`, the email address as a
+  `lead`-size link, then the three buttons. No oversized type.
+- **Footer** — continues `band`: one row of copyright, repo credit and profile links, one row of
+  case studies / privacy / llms.txt. Nothing else.
+
+### Subpages
+
+`/work`, `/work/[slug]`, `/privacy-policy` and the 404 adopt the same scale: h1 at `name` size on
+`/work` and 404, `h2` size for case-study titles and section headings, `body` text, the same
+container. The 404 becomes a white page with "404" at `name` size, the sentence and the button.
+`SubpageHeader` matches the new `Nav` bar. Remove the legacy `.glass-*` and `.span-label` classes
+and every use of them.
+
+## 6. Motion (everything other than the lens)
+
+Quiet and short. House ease `cubic-bezier(0.16, 1, 0.3, 1)`.
+
+- Hero on load: the left column's children rise 12px and fade in over 500ms with a 60ms stagger;
+  the portrait fades in over 600ms. CSS only, so it runs before hydration.
+- On scroll, where `animation-timeline: view()` is supported: each section's rule draws in from the
+  left, and each `.rule-row` / entry rises 16px and fades in across the first 180px of its entry.
+  Finished state where unsupported.
+- Buttons: background and colour transition 150ms; `:active` translateY(1px).
+- Links: the coral underline thickens 2px → 3px on hover.
+- Nothing follows the pointer except the lens. No parallax, no pinning, no counters, no ticker.
+- `prefers-reduced-motion`: all of the above off.
+
+## 7. Accessibility and performance floor
+
+- One h1. Sections h2, entries h3. Focus ring: 2px `ink` (coral on `band`), offset 3px. Touch
+  targets ≥ 44px. Text contrast ≥ 4.5:1 in both themes.
+- The lens is an enhancement: every picture has real alt text, and no information exists only in a
+  print twin.
+- Images: width/height set, lazy below the fold, WebP. External links
+  `target="_blank" rel="noopener noreferrer"`.
+- No layout shift from fonts or pictures. No WebGL, no video, no new libraries.
+
+## 8. Copy rules (unchanged)
 
 - No em dashes, and no spaced en dashes or hyphens used as dashes, anywhere a visitor or crawler
-  reads (content, metadata, OG images, `public/llms.txt`). Use periods, commas or colons. Date
-  ranges read "May 2025 to present"; metadata may use an unspaced en dash for a range.
-- Goldi's scale is "100K+ users" everywhere.
+  reads. Date ranges read "May 2025 to present".
+- Goldi's scale is "100K+ users" everywhere. App status copy stays literal.
 
-## 8. What not to do
+## 9. SEO and case studies (unchanged)
 
-- No raw hex in components (exceptions: OG image generators, which can't read CSS).
-- No gradients, glass, blur or shadows. No cards: structure is bands and ruled rows.
-- No small label above a heading. The section number sits on the heading's own line.
-- No theme toggle — the system setting decides.
-- No pointer-following, tilt or float effects, and no identical entrance on every section.
+Titles, descriptions, canonicals, JSON-LD (`components/seo/JsonLd.tsx`), `shareImages`, the
+case-study data in `lib/caseStudies.ts` and the route structure are not to change. Internal links
+use `next/link`. Text and links are always in the server HTML and never start hidden by script.
 
-## 9. SEO and case studies
+## 10. Done means
 
-- Homepage title "Akshay Kalapgar · AI Agent Engineer"; every page has its own title, ~155-char
-  description and canonical. Subpages that set openGraph/twitter must pass `shareImages` from
-  `lib/site.ts` (a child block replaces the root one, file images included).
-- JSON-LD via `components/seo/JsonLd.tsx`: Person + WebSite + ProfilePage on `/`, Article +
-  BreadcrumbList on each case study.
-- Case studies (`/work/<slug>/`, data in `lib/caseStudies.ts`) are server-rendered with one H1 and
-  Problem / Approach / Architecture / Results sections. Claims come only from `lib/content.ts` and
-  the résumé; where those stop, stay high level.
-- Subpages use `SubpageHeader`, not the scroll-spy `Nav`. Internal page links use `next/link`.
-- Content that carries links or the LCP never starts hidden. The one exception is the hero name's
-  half-second wipe on load.
+- `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+- `grep -rn "uppercase\|\.display\|font-stretch\|Archivo" app components` returns nothing.
+- No text on any page is larger than the hero name; no element uses a coral background larger than
+  a button.
+- The lens works on the hero portrait, both featured captures and all four app screens: the print
+  registers exactly with the picture, the ring follows with a slight trail, and it closes on leave.
+- Both themes, 1440 × 900 and 390 × 844, have no horizontal overflow.

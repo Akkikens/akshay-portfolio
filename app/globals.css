@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /*
- * "The Talk Bill" token system. See SPEC.md §2.
+ * "Proof Sheet" token system. See SPEC.md §3.
  *
- * Flat poster ink: one coral field that owns whole regions, ink and a cool
- * paper white. No gradients, no blur, no shadows. Structure comes from
- * full-width bands and hairline-ruled rows.
+ * A clean white sheet with hairline rules. Coral is a mark, never a field:
+ * the primary button, the lens ring, link underlines, the current nav item,
+ * list markers and focus rings on the band. No gradients, no blur, no shadows.
  *
  * Component code uses the semantic utilities below (bg-void, text-ink,
- * bg-coral, bg-band …); raw values live only in :root and the dark block so
- * both themes stay in lockstep.
+ * border-coral, bg-band …); raw values live only in :root and the dark block
+ * so both themes stay in lockstep.
  */
 :root {
   color-scheme: light;
@@ -19,7 +19,7 @@
   --ink: #0d0e10;
   --ink-dim: #43474e; /* 9.4:1 on the ground */
   --ink-faint: #5d626b; /* 6.2:1 on the ground */
-  --coral: #f2583e; /* the field. Ink on it 5.8:1 */
+  --coral: #f2583e; /* the mark. Ink on it 5.8:1 */
   --on-coral: #0d0e10;
   --signal: #b5341d; /* coral as text on white, 5.9:1 */
   --signal-bright: #96260f;
@@ -81,10 +81,8 @@
   --color-line: var(--line);
   --color-line-bright: var(--line-bright);
 
-  --font-display: var(--font-archivo), "Archivo", "Arial Narrow", sans-serif;
-  --font-body: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
-  /* No mono in this world: listings use the text face with tabular figures. */
-  --font-mono: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  /* One family for everything: Schibsted Grotesk, variable 400 to 900. */
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
@@ -108,13 +106,15 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-variant-numeric: tabular-nums;
+  /* No tabular-nums: Schibsted's tnum feature also widens the period and
+     comma to figure width, which opens gaps in running text ("Next .js"). */
   caret-color: var(--coral);
 }
 
@@ -124,12 +124,8 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-}
-.on-coral :focus-visible,
-.on-coral:focus-visible {
-  outline-color: var(--on-coral);
 }
 .on-band :focus-visible {
   outline-color: var(--coral);
@@ -141,99 +137,127 @@ p, li, blockquote, dd { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 
 /* ----------------------------- Type ------------------------------ */
+/* The whole scale (SPEC §3). Nothing on the page sits outside it.    */
+/* Colour is left to utilities so a role can be set in any ink.       */
 
-/* The poster voice: Archivo at its narrowest width and heaviest weight. */
-.display {
-  font-family: var(--font-display);
-  font-stretch: 62%;
-  font-variation-settings: "wdth" 62;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.88;
-  letter-spacing: -0.012em;
+@layer components {
+  .t-name {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .t-h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .t-h3 {
+    font-size: 1.375rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .t-lead {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 450;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .t-body {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+  .t-note {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+  .t-figure {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Registry keys are stored in capitals; they read in sentence case. */
+  .sentence {
+    text-transform: lowercase;
+  }
+  .sentence::first-letter {
+    text-transform: capitalize;
+  }
 }
-
-.text-balance { text-wrap: balance; }
 
 /* ----------------------------- Links ----------------------------- */
 
-/* Inline link: a solid coral underline that thickens on hover. */
+/* Inline link: a coral underline that thickens on hover. */
 .link-sweep {
   text-decoration: underline;
   text-decoration-color: var(--coral);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 150ms var(--ease-house);
 }
 .link-sweep:hover,
 .link-sweep:focus-visible {
-  text-decoration-thickness: 4px;
-}
-.on-coral .link-sweep {
-  text-decoration-color: var(--on-coral);
+  text-decoration-thickness: 3px;
 }
 
 /* ---------------------------- Buttons ---------------------------- */
 
 .btn {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  padding: 0.65rem 1.4rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.6rem 1.15rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
   background: transparent;
+  transition:
+    background-color 150ms var(--ease-house),
+    border-color 150ms var(--ease-house),
+    color 150ms var(--ease-house);
 }
-.btn:hover,
-.btn:focus-visible {
+.btn:hover {
   background: var(--ink);
   color: var(--bg);
 }
 .btn:active { transform: translateY(1px); }
 
+/* The primary: the only coral fill on the page, never larger than a button. */
 .btn--solid {
-  background: var(--ink);
-  color: var(--bg);
-}
-.btn--solid:hover,
-.btn--solid:focus-visible {
   background: var(--coral);
   border-color: var(--coral);
   color: var(--on-coral);
 }
+.btn--solid:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
 
-/* On the coral field the ink is always the dark ink, in both themes. */
-.on-coral .btn {
-  border-color: var(--on-coral);
-  color: var(--on-coral);
-}
-.on-coral .btn:hover,
-.on-coral .btn:focus-visible {
-  background: var(--on-coral);
-  color: var(--coral);
-}
-.on-coral .btn--solid {
-  background: var(--on-coral);
-  color: var(--band-ink);
-}
-.on-coral .btn--solid:hover,
-.on-coral .btn--solid:focus-visible {
-  background: var(--band-ink);
-  border-color: var(--band-ink);
-  color: var(--on-coral);
+.btn--small {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .on-band .btn {
   border-color: var(--band-ink);
   color: var(--band-ink);
 }
-.on-band .btn:hover,
-.on-band .btn:focus-visible {
+.on-band .btn:hover {
   background: var(--band-ink);
   color: var(--band);
 }
@@ -242,170 +266,50 @@ h1, h2, h3 { text-wrap: balance; }
   border-color: var(--coral);
   color: var(--on-coral);
 }
-.on-band .btn--solid:hover,
-.on-band .btn--solid:focus-visible {
+.on-band .btn--solid:hover {
   background: var(--band-ink);
   border-color: var(--band-ink);
   color: var(--band);
 }
 
-/* ------------------------- The running order ---------------------- */
+/* ------------------------- Ruled entries -------------------------- */
 
-/* A bill row: on hover or focus it inverts to coral as one hard cut. */
-.bill-row {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 0.5rem;
-  border-top: 1px solid var(--band-line);
-  padding: 0.8rem 0.5rem 0.75rem;
-  margin-inline: -0.5rem;
-  font-weight: 600;
-  color: var(--band-ink);
-}
-.bill-row__n { color: var(--coral); font-weight: 700; }
-.bill-row__d { color: var(--band-dim); font-weight: 500; font-size: 0.9375rem; }
-.bill-row:hover,
-.bill-row:focus-visible,
-.bill-row[aria-current="true"] {
-  background: var(--coral);
-  color: var(--on-coral);
-  outline: none;
-}
-.bill-row:hover .bill-row__n,
-.bill-row:hover .bill-row__d,
-.bill-row:focus-visible .bill-row__n,
-.bill-row:focus-visible .bill-row__d,
-.bill-row[aria-current="true"] .bill-row__n,
-.bill-row[aria-current="true"] .bill-row__d {
-  color: var(--on-coral);
-}
-
-/* A ruled listing row elsewhere on the page: same hard cut, paper edition. */
 .rule-row {
   border-top: 1px solid var(--line-bright);
 }
-.rule-row--hover:hover,
-.rule-row--hover:focus-within {
-  background: var(--coral);
-  color: var(--on-coral);
-}
-.rule-row--hover:hover *,
-.rule-row--hover:focus-within * {
-  color: var(--on-coral);
-  text-decoration-color: var(--on-coral);
+
+/* ----------------------------- Lens ------------------------------ */
+
+/* The print twin is closed until the lens opens it, even before hydration. */
+.lens-twin {
+  clip-path: circle(0 at 50% 50%);
 }
 
 /* ---------------------------- Motion ------------------------------ */
 
-/* The hero builds itself on load, in order: the coral field draws across,
-   the portrait is unveiled, the name rises line by line, the copy settles
-   and the running order prints row by row. All of it is CSS, so it runs
-   before hydration and needs no script. */
-@keyframes field-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes unveil {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes settle {
-  from { transform: scale(1.16); }
-  to { transform: none; }
-}
-@keyframes wipe-up {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(0.55em); }
-  to { clip-path: inset(-10% 0 -10% 0); transform: none; }
-}
+/* The hero settles in on load. CSS only, so it runs before hydration. */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(1.1rem); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes print-in {
-  from { opacity: 0; transform: translateX(-0.9rem); }
-  to { opacity: 1; transform: none; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.hero-field { animation: field-in 760ms var(--ease-house) both; }
-.hero-portrait { animation: unveil 900ms var(--ease-house) 140ms both; }
-.hero-portrait__img { animation: settle 1500ms var(--ease-house) 140ms both; }
-.wipe-up { animation: wipe-up 780ms var(--ease-house) 380ms both; }
-.wipe-up--late { animation-delay: 470ms; }
-.hero-rise { animation: rise-in 620ms var(--ease-house) calc(680ms + var(--i, 0) * 80ms) both; }
-.hero-bill { animation: unveil 620ms var(--ease-house) 420ms both; }
-.hero-bill .bill-row { animation: print-in 460ms var(--ease-house) calc(620ms + var(--i, 0) * 45ms) both; }
+.intro-rise { animation: rise-in 500ms var(--ease-house) calc(var(--i, 0) * 60ms) both; }
+.intro-fade { animation: fade-in 600ms var(--ease-house) both; }
 
-/* A heading's words wait below their own baseline until the Words component
-   marks the heading as seen, then rise one after another. */
-.words__w {
-  display: inline-block;
-  overflow: clip;
-  overflow-clip-margin: 0.14em;
-  vertical-align: bottom;
-  padding-bottom: 0.04em;
-}
-.words__i {
-  display: inline-block;
-  transition: transform 720ms var(--ease-house) calc(var(--i, 0) * 55ms);
-}
-.words[data-seen="false"] .words__i { transform: translateY(112%); }
-
-/* The ticker: one line of poster caps that drifts and moves with the scroll. */
-.ticker__item--hollow {
-  color: transparent;
-  -webkit-text-stroke: 2px currentColor;
-}
-
-/* The bill pins where the screen is tall enough to hold it whole, and the
-   page slides up over it. Hero.tsx reads the same query. */
-.hero-pin { position: relative; }
-@media (min-width: 1024px) and (min-height: 860px) {
-  .hero-pin { position: sticky; top: 0; z-index: 0; }
-}
-
-/* The footer's last line: the name set to the full width of the page. */
-.finale {
-  /* The name is about 6.95em wide; divide the space between the gutters by that. */
-  font-size: calc((100vw - 2.5rem) / 7);
-  line-height: 0.86;
-  white-space: nowrap;
-}
-
-/* Section rules draw themselves in as they enter the viewport, where the
-   browser supports scroll-driven animation; otherwise they are just there. */
 @keyframes rule-draw {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@media (min-width: 768px) {
-  .finale { font-size: calc((100vw - 5.5rem) / 7); }
-}
-
-@keyframes row-in {
-  from { opacity: 0; transform: translateY(2.25rem); }
+@keyframes entry-in {
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes curtain {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes img-settle {
-  from { transform: scale(1.22); }
-  to { transform: none; }
-}
-@keyframes lift {
-  from { transform: translateY(var(--lift, 3rem)); }
-  to { transform: translateY(calc(var(--lift, 3rem) * -0.35)); }
-}
-@keyframes finale-rise {
-  from { transform: translateY(62%); }
-  to { transform: none; }
-}
 
-/* Scroll-scrubbed motion. Each of these is tied to the element's own journey
-   through the viewport, so it runs forward and backward with the scroll and
-   costs nothing on the main thread. Browsers without scroll-driven animation
-   simply show the finished state. */
+/* Scroll-driven, where supported: section rules draw in from the left and
+   entries rise as they arrive. Elsewhere everything is simply there. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .section-rule {
@@ -415,37 +319,11 @@ h1, h2, h3 { text-wrap: balance; }
       animation-range: entry 0% entry 320px;
     }
 
-    /* Listing rows rise into place as they cross the bottom edge. */
     .rule-row,
-    .scrub-in {
-      animation: row-in linear both;
+    .entry {
+      animation: entry-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 260px;
-    }
-
-    /* Captures are unveiled from the top while the picture settles back. */
-    .curtain {
-      animation: curtain linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 420px;
-    }
-    .curtain > img {
-      animation: img-settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 55%;
-    }
-
-    /* Phone screens travel at their own speeds, so the row never sits flat. */
-    .lift {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-
-    .finale {
-      animation: finale-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-range: entry 0% entry 180px;
     }
   }
 }
@@ -456,34 +334,4 @@ h1, h2, h3 { text-wrap: balance; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto !important; }
-}
-
-/* A phone screenshot sits in a plain ruled outline: no bezel, no shadow. */
-.phone-frame {
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 1.25rem;
-  background: var(--bg-raised);
-}
-
-/* --------------------- Legacy surface names ----------------------- */
-/* Subpages still use these class names; in this world they are flat,  */
-/* ruled blocks instead of glass.                                      */
-.glass-panel,
-.glass-strong {
-  background: var(--bg-raised);
-  border: 1px solid var(--line-bright);
-  border-radius: 2px;
-}
-.glass-nav {
-  background: var(--bg);
-}
-.glass-overlay {
-  background: var(--coral);
-  color: var(--on-coral);
-}
-.span-label {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--signal);
 }

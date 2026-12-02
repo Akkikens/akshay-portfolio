@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { hero, sections, type SectionDef } from "@/lib/content";
 import { site } from "@/lib/site";
 import Button from "@/components/ui/Button";
@@ -26,11 +26,10 @@ function MenuGlyph({ open }: { open: boolean }) {
 }
 
 /**
- * The slim bar that takes over once the bill's own running order has scrolled
- * away. At the top of the page the hero is the navigation, so on desktop the
- * bar is absent and on phones only the menu button shows. Scroll-spied
+ * The 64px bar, always visible: the name, the five nav links and the résumé.
+ * A hairline appears beneath it once the page has scrolled. Scroll-spied
  * against every section so the nearest earlier nav item stays marked.
- * The phone menu is a coral sheet that wipes down; it is focus-trapped and
+ * The phone menu is a white sheet that wipes down; it is focus-trapped and
  * scroll-locked while open.
  */
 export default function Nav() {
@@ -42,9 +41,9 @@ export default function Nav() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > window.innerHeight * 0.6);
+    setScrolled(latest > 8);
   });
 
   // Scroll-spy across every registered section; map the currently-nearest
@@ -150,8 +149,6 @@ export default function Nav() {
     };
   }, [open]);
 
-  const barShown = scrolled && !open;
-
   return (
     <>
       <a
@@ -162,48 +159,44 @@ export default function Nav() {
       </a>
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 ${
-          barShown ? "border-b border-ink bg-void text-ink" : "text-on-coral md:invisible"
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-void text-ink ${
+          scrolled && !open ? "border-line" : "border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-[88rem] items-center justify-between gap-6 px-5 md:px-11">
+        <div className="mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-6 px-5 md:px-10">
           <a
             href="#top"
-            // Hidden with the bar; while the sheet is open it would sit above
-            // the dialog, so it leaves the tab order and a11y tree too.
-            tabIndex={barShown ? undefined : -1}
-            aria-hidden={!barShown || undefined}
-            className={`display text-[1.5rem] leading-none ${barShown ? "" : "invisible"}`}
+            // While the sheet is open this sits above the dialog, so it leaves
+            // the tab order and the a11y tree.
+            tabIndex={open ? -1 : undefined}
+            aria-hidden={open || undefined}
+            className="t-h3 inline-flex min-h-[44px] items-center"
           >
             {site.name}
           </a>
 
-          <nav aria-label="Primary" className={`hidden items-stretch gap-7 self-stretch md:flex ${barShown ? "" : "invisible"}`}>
-            {navItems.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`inline-flex items-center border-b-[3px] pt-[3px] text-[0.9375rem] font-semibold ${
-                    isActive ? "border-coral text-ink" : "border-transparent text-ink-dim hover:border-ink hover:text-ink"
-                  }`}
-                >
-                  {item.nav}
-                </a>
-              );
-            })}
-          </nav>
+          <div className="hidden items-center gap-6 self-stretch md:flex lg:gap-8">
+            <nav aria-label="Primary" className="flex items-stretch gap-5 self-stretch lg:gap-6">
+              {navItems.map((item) => {
+                const isActive = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`t-note inline-flex items-center border-b-2 pt-0.5 font-[550] ${
+                      isActive ? "border-coral text-ink" : "border-transparent text-ink-dim hover:text-ink"
+                    }`}
+                  >
+                    {item.nav}
+                  </a>
+                );
+              })}
+            </nav>
 
-          <div className={`hidden md:block ${barShown ? "" : "invisible"}`}>
-            <a
-              href={hero.ctaSecondary.href}
-              download
-              className="link-sweep text-[0.9375rem] font-bold"
-            >
+            <Button href={hero.ctaSecondary.href} variant="outline" size="small" download>
               {hero.ctaSecondary.label}
-            </a>
+            </Button>
           </div>
 
           <button
@@ -218,14 +211,6 @@ export default function Nav() {
             <MenuGlyph open={open} />
           </button>
         </div>
-        {/* How far down the bill you are, drawn along the bar's lower edge. */}
-        {barShown ? (
-          <motion.div
-            aria-hidden
-            style={{ scaleX: scrollYProgress }}
-            className="absolute inset-x-0 -bottom-px h-[3px] origin-left bg-coral"
-          />
-        ) : null}
       </header>
 
       {/*
@@ -246,10 +231,10 @@ export default function Nav() {
           pointerEvents: open ? undefined : "none",
           clipPath: open ? "inset(0)" : "inset(0 0 100% 0)",
         }}
-        className="on-coral fixed inset-0 z-40 flex flex-col bg-coral text-on-coral transition-[clip-path] duration-300 [transition-timing-function:var(--ease-house)] md:hidden"
+        className="fixed inset-0 z-40 flex flex-col bg-void text-ink transition-[clip-path] duration-300 [transition-timing-function:var(--ease-house)] md:hidden"
         onClick={closeMenu}
       >
-        <div className="h-14 shrink-0" aria-hidden />
+        <div className="h-16 shrink-0" aria-hidden />
         <nav
           aria-label="Mobile"
           className="flex flex-1 flex-col justify-center px-5 pb-10"
@@ -264,11 +249,10 @@ export default function Nav() {
                 href={`#${item.id}`}
                 aria-current={isActive ? "true" : undefined}
                 onClick={closeMenu}
-                className="display flex items-baseline gap-4 border-t border-on-coral py-3 text-[clamp(2.75rem,15vw,4.5rem)] last-of-type:border-b"
+                className={`t-h2 flex items-baseline border-t border-line-bright py-4 last-of-type:border-b ${
+                  isActive ? "underline decoration-coral decoration-2 underline-offset-[0.2em]" : ""
+                }`}
               >
-                <span aria-hidden className="w-[1.3em] text-band-ink">
-                  {String(item.index).padStart(2, "0")}
-                </span>
                 {item.nav}
               </a>
             );

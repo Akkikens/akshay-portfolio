@@ -1,28 +1,30 @@
 import { site } from "@/lib/site";
 import Link from "next/link";
+import Button from "@/components/ui/Button";
 
 /**
- * Header for pages outside the one-page scroll (/work/…). The homepage Nav
- * scroll-spies section anchors, which don't exist here, so this is a plain
- * ruled bar: name home, all work, contact and the résumé.
+ * Header for pages outside the one-page scroll (/work/…). It matches the
+ * homepage bar (64px, name on the left, note-size links, résumé as a small
+ * outline button) without the scroll-spy, since the section anchors don't
+ * exist here.
  */
 export default function SubpageHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink bg-void text-ink">
-      <div className="mx-auto flex h-14 max-w-[88rem] items-center justify-between gap-4 px-5 md:px-11">
-        <Link href="/" className="display text-[1.5rem] leading-none">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-void text-ink">
+      <div className="mx-auto flex h-16 max-w-[76rem] items-center justify-between gap-4 px-5 md:px-10">
+        <Link href="/" className="t-h3 inline-flex min-h-[44px] items-center">
           {site.name}
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-5 text-[0.9375rem] font-semibold sm:gap-7">
-          <Link href="/work/" className="hidden text-ink-dim hover:text-ink sm:inline">
+        <nav aria-label="Primary" className="t-note flex items-center gap-5 font-[550] sm:gap-6">
+          <Link href="/work/" className="hidden min-h-[44px] items-center text-ink-dim hover:text-ink sm:inline-flex">
             Case studies
           </Link>
-          <Link href="/#contact" className="text-ink-dim hover:text-ink">
+          <Link href="/#contact" className="inline-flex min-h-[44px] items-center text-ink-dim hover:text-ink">
             Contact
           </Link>
-          <a href={site.resume} download className="link-sweep font-bold">
+          <Button href={site.resume} variant="outline" size="small" download>
             Résumé
-          </a>
+          </Button>
         </nav>
       </div>
     </header>
