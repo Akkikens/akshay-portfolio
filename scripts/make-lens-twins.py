@@ -1,5 +1,5 @@
-"""Render the lens underlayers: the portrait built out of this site's own
-source code, and each screenshot as a line drawing. Usage: twins.py <repo>"""
+"""Render the lens underlayer: the portrait built out of this site's own
+source code. Usage: make-lens-twins.py <repo>"""
 import re, sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageChops
 
@@ -38,21 +38,5 @@ def code_portrait(src, dst, scale=2, size=9):
             d.text((c * cw, r * ch), chv, font=bold if v > 0.5 else reg, fill=ramp(v))
     canvas.save(out / dst, "WEBP", quality=88)
 
-def blueprint(src, dst):
-    im = Image.open(root / "public" / src).convert("L")
-    big = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
-    e = big.filter(ImageFilter.GaussianBlur(0.6)).filter(ImageFilter.FIND_EDGES)
-    e = ImageOps.autocontrast(e, cutoff=0.5).point(lambda p: min(255, int(p * 2.2)))
-    e = e.resize(im.size, Image.LANCZOS)
-    # faint 24px drafting grid behind the lines
-    grid = Image.new("L", im.size, 0); g = ImageDraw.Draw(grid)
-    for x in range(0, im.width, 24): g.line([(x, 0), (x, im.height)], fill=26)
-    for y in range(0, im.height, 24): g.line([(0, y), (im.width, y)], fill=26)
-    a = ImageChops.lighter(e, grid)
-    canvas = Image.composite(Image.new("RGB", im.size, LINE), Image.new("RGB", im.size, BG), a)
-    canvas.save(out / dst, "WEBP", quality=88)
-
 code_portrait("portrait-hero.webp", "portrait-hero.webp")
-for s in ["devdiagrams", "screenshot"]: blueprint(f"{s}.webp", f"{s}.webp")
-for s in ["wingline-screen", "mafia-night-screen", "liftspark-screen", "spark-studio-screen"]: blueprint(f"apps/{s}.webp", f"{s}.webp")
 print("done")

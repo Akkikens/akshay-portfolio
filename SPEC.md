@@ -129,8 +129,9 @@ cobalt blue (`#2f5cff`, taken from the suit in the portrait) and the twins are:
 - **The portrait, built out of code.** The photo redrawn as this site's own source text (Menlo,
   9px at twice the photo's pixel size), each character coloured by the photo's brightness on a
   near-black ground: dark blue-grey through cobalt to white, bold above mid-tone.
-- **Screenshots, as line drawings.** Edge-detected outlines of the UI in pale blue on near-black
-  over a faint 24px drafting grid.
+- **Only the portrait has a twin.** The owner asked to "just keep that hover effect on my pic rest
+  get rid of it", so project captures, app screens and the filmstrip are plain pictures. `Lens`
+  renders a plain image when `under` is absent; do not add twins back to them.
 
 `Lens` registers a twin by box and object-fit, not by pixel size. The generator is
 `scripts/make-lens-twins.py` (Python with Pillow; run it with the repo path as its argument). Twins live

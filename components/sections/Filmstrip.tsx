@@ -20,7 +20,7 @@ type Still = {
   imgClassName: string;
 };
 
-/** Every picture with a print twin except the portrait: the captures, then the app screens. */
+/** Every work picture: the captures, then the app screens. Plain pictures; only the portrait has the lens. */
 const stills: Still[] = [
   ...featuredProjects.map((p) => ({
     key: p.name,
@@ -46,7 +46,7 @@ const stills: Still[] = [
     tall: true,
     imgClassName: `object-cover ${a.screen!.focus === "bottom" ? "object-bottom" : "object-top"}`,
   })),
-].filter((s) => s.print);
+];
 
 const TRAVEL = { stiffness: 120, damping: 30, mass: 0.5 };
 
