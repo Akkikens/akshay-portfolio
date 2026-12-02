@@ -35,13 +35,16 @@ them to the semantic utilities components use, so both themes stay in lockstep.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `void` | `#f3f4f2` paper | `#141110` | page ground |
-| `raised` | `#ffffff` | `#1e1a18` | status strip, image grounds |
-| `ink` / `ink-dim` / `ink-faint` | `#16100e` / `#4d4541` / `#665d58` | `#f3f4f2` / `#c4bdb8` / `#9a928d` | text (all ≥ 4.5:1 on ground) |
+| `void` | `#ffffff` | `#0b0c0e` | page ground |
+| `raised` | `#f2f3f5` | `#17191c` | status strip, image grounds |
+| `ink` / `ink-dim` / `ink-faint` | `#0d0e10` / `#43474e` / `#5d626b` | `#ffffff` / `#c3c7cd` / `#949aa3` | text (all ≥ 4.5:1 on ground) |
 | `coral` | `#f2583e` | same | the field: hero, mission block, Kind words band, hover inversions |
-| `on-coral` | `#16100e` | same | text and rules on the coral field, in both themes |
+| `on-coral` | `#0d0e10` | same | text and rules on the coral field, in both themes |
 | `signal` | `#b5341d` | `#ff7d66` | coral as small text on the ground (the field colour fails AA there) |
-| `band` / `band-ink` / `band-dim` / `band-line` | `#16100e` / `#f3f4f2` / `#bdb6b1` / `#4a4340` | `#241f1c` / same | the inverse band: running order, case studies, contact, footer |
+| `band` / `band-ink` / `band-dim` / `band-line` | `#0d0e10` / `#ffffff` / `#b9bdc4` / `#3d4148` | `#1a1c20` / same | the inverse band: running order, case studies, contact, footer |
+
+The neutrals are deliberately untinted: pure white and a cool near-black. A warm off-white ground
+beside coral reads as another product's palette, so do not warm them up.
 | `blue` / `ochre` / `live` | status words | lighter tints | app status labels only |
 | `line` / `line-bright` | ink at 16% / 34% | paper at 16% / 34% | row rules |
 

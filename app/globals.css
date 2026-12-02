@@ -13,47 +13,48 @@
  */
 :root {
   color-scheme: light;
-  --bg: #f3f4f2;
-  --bg-raised: #ffffff;
-  --ink: #16100e;
-  --ink-dim: #4d4541; /* 8.6:1 on the ground */
-  --ink-faint: #665d58; /* 5.9:1 on the ground */
-  --coral: #f2583e; /* the field. Ink on it 5.6:1 */
-  --on-coral: #16100e;
-  --signal: #b5341d; /* coral as text on paper, 5.3:1 */
+  /* Neutral on purpose: pure white and a cool near-black, no warm tint. */
+  --bg: #ffffff;
+  --bg-raised: #f2f3f5;
+  --ink: #0d0e10;
+  --ink-dim: #43474e; /* 9.4:1 on the ground */
+  --ink-faint: #5d626b; /* 6.2:1 on the ground */
+  --coral: #f2583e; /* the field. Ink on it 5.8:1 */
+  --on-coral: #0d0e10;
+  --signal: #b5341d; /* coral as text on white, 5.9:1 */
   --signal-bright: #96260f;
   --signal-dim: rgba(242, 88, 62, 0.14);
-  --band: #16100e; /* the inverse band */
-  --band-ink: #f3f4f2;
-  --band-dim: #bdb6b1;
-  --band-line: #4a4340;
+  --band: #0d0e10; /* the inverse band */
+  --band-ink: #ffffff;
+  --band-dim: #b9bdc4;
+  --band-line: #3d4148;
   --blue: #1b52b8;
   --ochre: #7a4f00;
   --live: #1c7033;
-  --line: rgba(22, 16, 14, 0.16);
-  --line-bright: rgba(22, 16, 14, 0.34);
+  --line: rgba(13, 14, 16, 0.16);
+  --line-bright: rgba(13, 14, 16, 0.34);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #141110;
-    --bg-raised: #1e1a18;
-    --ink: #f3f4f2;
-    --ink-dim: #c4bdb8;
-    --ink-faint: #9a928d; /* 6.1:1 on the ground */
+    --bg: #0b0c0e;
+    --bg-raised: #17191c;
+    --ink: #ffffff;
+    --ink-dim: #c3c7cd;
+    --ink-faint: #949aa3; /* 6.9:1 on the ground */
     --signal: #ff7d66; /* coral as text on ink, 7.4:1 */
     --signal-bright: #ff9c89;
     --signal-dim: rgba(242, 88, 62, 0.2);
-    --band: #241f1c;
-    --band-ink: #f3f4f2;
-    --band-dim: #bdb6b1;
-    --band-line: #4a4340;
+    --band: #1a1c20;
+    --band-ink: #ffffff;
+    --band-dim: #b9bdc4;
+    --band-line: #3d4148;
     --blue: #8fb4ff;
     --ochre: #f0c062;
     --live: #5fd47e;
-    --line: rgba(243, 244, 242, 0.16);
-    --line-bright: rgba(243, 244, 242, 0.34);
+    --line: rgba(255, 255, 255, 0.16);
+    --line-bright: rgba(255, 255, 255, 0.34);
   }
 }
 
@@ -218,12 +219,12 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .on-coral .btn--solid {
   background: var(--on-coral);
-  color: #f3f4f2;
+  color: var(--band-ink);
 }
 .on-coral .btn--solid:hover,
 .on-coral .btn--solid:focus-visible {
-  background: #f3f4f2;
-  border-color: #f3f4f2;
+  background: var(--band-ink);
+  border-color: var(--band-ink);
   color: var(--on-coral);
 }
 
