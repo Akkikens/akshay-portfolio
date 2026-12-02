@@ -45,6 +45,11 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      {/* The finale: the name at the full width of the page, rising as the page ends. */}
+      <div aria-hidden="true" className="overflow-hidden px-5 pb-5 pt-6 md:px-11 md:pb-8">
+        <p className="display finale text-coral">{site.name}</p>
+      </div>
     </footer>
   );
 }

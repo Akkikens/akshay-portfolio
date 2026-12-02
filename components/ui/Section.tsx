@@ -1,3 +1,5 @@
+import Words from "@/components/motion/Words";
+
 type Tone = "paper" | "coral" | "band";
 
 type SectionProps = {
@@ -40,9 +42,11 @@ export default function Section({
             aria-hidden
             className={`display text-[clamp(2.5rem,6.2vw,5.25rem)] ${tone === "coral" ? "text-band-ink" : "text-coral"}`}
           >
-            {String(index).padStart(2, "0")}
+            <Words text={String(index).padStart(2, "0")} />
           </span>
-          <h2 className="display text-[clamp(2.5rem,6.2vw,5.25rem)]">{title}</h2>
+          <h2 className="display text-[clamp(2.5rem,6.2vw,5.25rem)]">
+            <Words text={title} />
+          </h2>
           {annotation ? (
             <p className="col-start-2 mt-2 text-[0.9375rem] font-semibold tracking-[0.02em] md:col-start-3 md:mt-0">
               {annotation}

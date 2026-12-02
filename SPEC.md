@@ -55,10 +55,22 @@ listings use tabular figures. Body measure stays under about 72 characters.
 **Fields**: a container on coral takes `.on-coral`; one on the inverse band takes `.on-band`. Those
 classes retheme buttons, links and focus rings inside it.
 
-**Motion**: hard cuts and short straight wipes. The hero name wipes up once on load (`.wipe-up`);
-section rules draw in from the left as they enter (`.section-rule`, scroll-driven where supported);
-the phone menu wipes down; hover states invert with no transition. Nothing floats, tilts or follows
-the pointer. `prefers-reduced-motion` removes all of it.
+**Motion**: straight wipes and scroll choreography; hover states still invert as hard cuts.
+- *Load*: the hero builds itself in order in CSS: the coral field draws across, the portrait is
+  unveiled while the picture settles, the name rises line by line, the copy and proof tags settle,
+  and the running order prints row by row.
+- *Pin*: on screens at least 1024px wide and 860px tall the hero is sticky and the rest of the
+  page slides up over it while it eases back and darkens (`.hero-pin`, `Hero.tsx`).
+- *Scroll-scrubbed* (CSS `animation-timeline: view()`, finished state where unsupported): section
+  rules draw in, listing rows rise, project captures are unveiled (`.curtain`), phone screens
+  travel at different speeds (`.lift`), and the name fills the footer as the page ends (`.finale`).
+- *On arrival*: section titles rise word by word (`components/motion/Words`), the six career
+  figures count up (`components/motion/CountUp`).
+- *Ticker*: one line of poster caps under the status strip that drifts and takes speed and
+  direction from the scroll (`components/motion/Ticker`); decorative and `aria-hidden`.
+- A coral line along the nav bar shows scroll progress.
+Text is always in the server HTML; components only hide it after mount when it is still below the
+fold. Nothing follows the pointer. `prefers-reduced-motion` removes all of it.
 
 ## 3. Primitives
 

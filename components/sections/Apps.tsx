@@ -32,11 +32,14 @@ function Status({ app }: { app: App }) {
 }
 
 /** The app's real screen in a plain ruled phone outline. */
-function DevicePreview({ app }: { app: App }) {
+function DevicePreview({ app, index }: { app: App; index: number }) {
   if (!app.screen) return null;
   const { screen } = app;
   return (
-    <div className="phone-frame mx-auto w-[min(70%,14rem)]">
+    <div
+      className="lift phone-frame mx-auto w-[min(70%,14rem)]"
+      style={{ "--lift": `${1.5 + (index % 2) * 2.5}rem` } as React.CSSProperties}
+    >
       <div className="relative aspect-[9/16]">
         <img
           src={screen.src}
@@ -55,10 +58,10 @@ function DevicePreview({ app }: { app: App }) {
 }
 
 /** One shipped or in-progress app: a column of the band, divided from its neighbours by a rule. */
-function AppColumn({ app }: { app: App }) {
+function AppColumn({ app, index }: { app: App; index: number }) {
   return (
     <article className="flex h-full flex-col gap-5 border-t border-line-bright py-8 xl:border-l xl:border-t-0 xl:px-7 xl:py-2 xl:first:border-l-0 xl:first:pl-0 xl:last:pr-0">
-      <DevicePreview app={app} />
+      <DevicePreview app={app} index={index} />
       <div className="mt-2 flex items-center gap-3.5">
         {app.icon ? (
           <img
@@ -124,8 +127,8 @@ export default function Apps() {
   return (
     <Section {...section}>
       <div className="grid grid-cols-1 gap-x-11 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-0">
-        {products.map((app) => (
-          <AppColumn key={app.name} app={app} />
+        {products.map((app, i) => (
+          <AppColumn key={app.name} app={app} index={i} />
         ))}
       </div>
       {concepts.length ? (

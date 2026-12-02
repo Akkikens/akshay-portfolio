@@ -45,7 +45,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   return (
     <article className="rule-row grid items-start gap-x-11 gap-y-6 py-9 md:grid-cols-2 md:py-11">
       {project.image ? (
-        <div className={`border border-ink ${reversed ? "md:order-2" : ""}`}>
+        <div className={`curtain overflow-hidden border border-ink ${reversed ? "md:order-2" : ""}`}>
           <img
             src={project.image.src}
             width={project.image.width}

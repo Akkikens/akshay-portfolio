@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { hero, sections, type SectionDef } from "@/lib/content";
 import { site } from "@/lib/site";
 import Button from "@/components/ui/Button";
@@ -42,7 +42,7 @@ export default function Nav() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > window.innerHeight * 0.6);
   });
@@ -218,6 +218,14 @@ export default function Nav() {
             <MenuGlyph open={open} />
           </button>
         </div>
+        {/* How far down the bill you are, drawn along the bar's lower edge. */}
+        {barShown ? (
+          <motion.div
+            aria-hidden
+            style={{ scaleX: scrollYProgress }}
+            className="absolute inset-x-0 -bottom-px h-[3px] origin-left bg-coral"
+          />
+        ) : null}
       </header>
 
       {/*

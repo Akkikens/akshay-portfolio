@@ -12,7 +12,7 @@ export default function Testimonials() {
     <Section {...section} tone="coral">
       <div className="grid gap-x-11 md:grid-cols-2">
         {testimonials.map((t) => (
-          <figure key={t.author} className="flex flex-col gap-5 border-t border-on-coral py-7">
+          <figure key={t.author} className="scrub-in flex flex-col gap-5 border-t border-on-coral py-7">
             <blockquote className="max-w-[60ch] text-[1.1875rem] font-medium leading-[1.5]">
               <p>{t.quote}</p>
             </blockquote>

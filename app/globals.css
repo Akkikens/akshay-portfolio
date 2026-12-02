@@ -297,15 +297,78 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------------------------- Motion ------------------------------ */
 
-/* The one authored entrance: the name wipes up on load. */
+/* The hero builds itself on load, in order: the coral field draws across,
+   the portrait is unveiled, the name rises line by line, the copy settles
+   and the running order prints row by row. All of it is CSS, so it runs
+   before hydration and needs no script. */
+@keyframes field-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes unveil {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes settle {
+  from { transform: scale(1.16); }
+  to { transform: none; }
+}
 @keyframes wipe-up {
-  from { clip-path: inset(100% 0 0 0); transform: translateY(0.12em); }
+  from { clip-path: inset(0 0 100% 0); transform: translateY(0.55em); }
   to { clip-path: inset(-10% 0 -10% 0); transform: none; }
 }
-.wipe-up {
-  animation: wipe-up 520ms var(--ease-house) both;
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(1.1rem); }
+  to { opacity: 1; transform: none; }
 }
-.wipe-up--late { animation-delay: 90ms; }
+@keyframes print-in {
+  from { opacity: 0; transform: translateX(-0.9rem); }
+  to { opacity: 1; transform: none; }
+}
+.hero-field { animation: field-in 760ms var(--ease-house) both; }
+.hero-portrait { animation: unveil 900ms var(--ease-house) 140ms both; }
+.hero-portrait__img { animation: settle 1500ms var(--ease-house) 140ms both; }
+.wipe-up { animation: wipe-up 780ms var(--ease-house) 380ms both; }
+.wipe-up--late { animation-delay: 470ms; }
+.hero-rise { animation: rise-in 620ms var(--ease-house) calc(680ms + var(--i, 0) * 80ms) both; }
+.hero-bill { animation: unveil 620ms var(--ease-house) 420ms both; }
+.hero-bill .bill-row { animation: print-in 460ms var(--ease-house) calc(620ms + var(--i, 0) * 45ms) both; }
+
+/* A heading's words wait below their own baseline until the Words component
+   marks the heading as seen, then rise one after another. */
+.words__w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.14em;
+  vertical-align: bottom;
+  padding-bottom: 0.04em;
+}
+.words__i {
+  display: inline-block;
+  transition: transform 720ms var(--ease-house) calc(var(--i, 0) * 55ms);
+}
+.words[data-seen="false"] .words__i { transform: translateY(112%); }
+
+/* The ticker: one line of poster caps that drifts and moves with the scroll. */
+.ticker__item--hollow {
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+
+/* The bill pins where the screen is tall enough to hold it whole, and the
+   page slides up over it. Hero.tsx reads the same query. */
+.hero-pin { position: relative; }
+@media (min-width: 1024px) and (min-height: 860px) {
+  .hero-pin { position: sticky; top: 0; z-index: 0; }
+}
+
+/* The footer's last line: the name set to the full width of the page. */
+.finale {
+  /* The name is about 6.95em wide; divide the space between the gutters by that. */
+  font-size: calc((100vw - 2.5rem) / 7);
+  line-height: 0.86;
+  white-space: nowrap;
+}
 
 /* Section rules draw themselves in as they enter the viewport, where the
    browser supports scroll-driven animation; otherwise they are just there. */
@@ -313,12 +376,76 @@ h1, h2, h3 { text-wrap: balance; }
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+@media (min-width: 768px) {
+  .finale { font-size: calc((100vw - 5.5rem) / 7); }
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(2.25rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes curtain {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes img-settle {
+  from { transform: scale(1.22); }
+  to { transform: none; }
+}
+@keyframes lift {
+  from { transform: translateY(var(--lift, 3rem)); }
+  to { transform: translateY(calc(var(--lift, 3rem) * -0.35)); }
+}
+@keyframes finale-rise {
+  from { transform: translateY(62%); }
+  to { transform: none; }
+}
+
+/* Scroll-scrubbed motion. Each of these is tied to the element's own journey
+   through the viewport, so it runs forward and backward with the scroll and
+   costs nothing on the main thread. Browsers without scroll-driven animation
+   simply show the finished state. */
 @supports (animation-timeline: view()) {
-  .section-rule {
-    transform-origin: left;
-    animation: rule-draw linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
+  @media (prefers-reduced-motion: no-preference) {
+    .section-rule {
+      transform-origin: left;
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+
+    /* Listing rows rise into place as they cross the bottom edge. */
+    .rule-row,
+    .scrub-in {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 260px;
+    }
+
+    /* Captures are unveiled from the top while the picture settles back. */
+    .curtain {
+      animation: curtain linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 420px;
+    }
+    .curtain > img {
+      animation: img-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Phone screens travel at their own speeds, so the row never sits flat. */
+    .lift {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .finale {
+      animation: finale-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
   }
 }
 
