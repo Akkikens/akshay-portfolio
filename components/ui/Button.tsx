@@ -2,6 +2,7 @@ type ButtonProps = {
   href: string;
   children: React.ReactNode;
   variant?: "solid" | "outline";
+  size?: "default" | "small";
   download?: boolean;
   external?: boolean;
   className?: string;
@@ -9,14 +10,14 @@ type ButtonProps = {
 };
 
 /**
- * The bill's action: a square-cornered ink block. `solid` is the filled
- * primary, `outline` the ruled secondary. Hover inverts as a hard cut; the
- * colours adapt to the field it sits on (`.on-coral`, `.on-band`) in CSS.
+ * The page's action: an 8px-cornered block. `solid` is the coral primary,
+ * `outline` the ruled secondary. Colours adapt to the band in CSS (`.on-band`).
  */
 export default function Button({
   href,
   children,
   variant = "solid",
+  size = "default",
   download,
   external,
   className = "",
@@ -29,7 +30,7 @@ export default function Button({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       aria-label={ariaLabel}
-      className={`btn ${variant === "solid" ? "btn--solid" : ""} ${className}`}
+      className={`btn ${variant === "solid" ? "btn--solid" : ""} ${size === "small" ? "btn--small" : ""} ${className}`}
     >
       {children}
     </a>

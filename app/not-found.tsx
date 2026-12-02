@@ -26,13 +26,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="on-coral flex min-h-[100dvh] w-full flex-col justify-between bg-coral px-5 py-8 text-on-coral md:px-11">
-      <p className="text-[0.9375rem] font-semibold">Page not found</p>
+    <main className="flex min-h-[100dvh] w-full flex-col justify-center bg-void px-5 py-20 text-ink md:px-10">
+      <div className="mx-auto w-full max-w-[76rem]">
+        <h1 className="t-name">404</h1>
 
-      <div>
-        <h1 className="display text-[min(46vw,60svh)]">404</h1>
-
-        <p className="mt-6 max-w-[44ch] text-[1.25rem] font-medium leading-[1.4]">
+        <p className="t-lead mt-6 max-w-[44ch]">
           Nothing lives at this address. The rest of the site is one tap away.
         </p>
 

@@ -8,7 +8,7 @@ import { shareImages, site } from "@/lib/site";
  * Note: `lib/content.ts` has no `privacyPolicy` export to source this copy from
  * (only `site` — email/domain — applies here), so the prose is authored directly
  * in this server component per SPEC.md §5.10's port instruction. Kept minimal:
- * mono eyebrow, display H1, prose sections, back link.
+ * the H1, the effective date, prose sections and a back link, on the v5 scale.
  */
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy · Akshay Kalapgar" },
@@ -43,18 +43,18 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <main id="main" className="min-h-screen">
-      <div className="mx-auto max-w-3xl px-6 py-28 md:px-10 md:py-40">
-        <h1 className="display text-[clamp(2.75rem,7vw,5rem)]">
+      <div className="mx-auto max-w-[76rem] px-5 py-28 md:px-10 md:py-40">
+        <h1 className="t-name">
           Privacy Policy
         </h1>
 
-        <p className="mt-4 font-mono text-[0.8125rem] text-ink-faint">
+        <p className="t-note mt-4 text-ink-faint">
           Effective date: 5 Oct 2024
         </p>
 
-        <div className="mt-12 space-y-12 text-[1.0625rem] leading-[1.65] text-ink-dim md:mt-16">
+        <div className="mt-12 max-w-[65ch] space-y-12 md:mt-16">
           <section>
-            <h2 className="font-display text-[1.375rem] font-semibold text-ink">
+            <h2 className="t-h3">
               1. Google Analytics
             </h2>
             <p className="mt-4">
@@ -72,12 +72,12 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-[1.375rem] font-semibold text-ink">
+            <h2 className="t-h3">
               2. Portfolio and Projects
             </h2>
             <p className="mt-4">
               This website,{" "}
-              <a href={site.url} className="link-sweep text-ink">
+              <a href={site.url} className="link-sweep">
                 {site.domain}
               </a>
               , serves as my personal portfolio where I share my résumé and software projects.
@@ -90,7 +90,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-[1.375rem] font-semibold text-ink">
+            <h2 className="t-h3">
               3. No Personal Data Collection
             </h2>
             <p className="mt-4">
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-[1.375rem] font-semibold text-ink">
+            <h2 className="t-h3">
               4. Contact Information
             </h2>
             <p className="mt-4">
@@ -113,15 +113,15 @@ export default function PrivacyPolicyPage() {
             </p>
             <p className="mt-2">
               Email:{" "}
-              <a href={`mailto:${site.email}`} className="link-sweep text-ink">
+              <a href={`mailto:${site.email}`} className="link-sweep">
                 {site.email}
               </a>
             </p>
           </section>
         </div>
 
-        <div className="mt-16 border-t border-line pt-8">
-          <Link href="/" className="link-sweep font-mono text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-signal">
+        <div className="mt-16 max-w-[65ch] border-t border-line-bright pt-8">
+          <Link href="/" className="link-sweep font-semibold">
             ← Return to mission control
           </Link>
         </div>

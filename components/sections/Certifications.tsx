@@ -10,14 +10,14 @@ export default function Certifications() {
   const section = sectionById("certifications");
 
   return (
-    <Section {...section}>
-      <ul className="grid gap-x-11 md:grid-cols-2">
+    <Section id={section.id} title={section.title}>
+      <ul className="grid gap-x-10 xl:grid-cols-2">
         {certifications.map((cert) => (
           <li
             key={cert.name}
-            className="rule-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-5"
+            className="rule-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-4"
           >
-            <h3 className="text-[1.1875rem] font-bold leading-[1.25]">
+            <h3 className="t-body font-semibold">
               {cert.pdf ? (
                 <a
                   href={cert.pdf}
@@ -39,13 +39,13 @@ export default function Certifications() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Verify ${cert.name} credential`}
-                className="link-sweep row-span-2 inline-flex min-h-[44px] items-center self-center font-bold"
+                className="link-sweep row-span-2 inline-flex min-h-[44px] items-center self-center font-semibold"
               >
                 Verify
               </a>
             ) : null}
 
-            <p className="col-start-1 text-[0.9375rem] font-semibold text-ink-faint">
+            <p className="t-note col-start-1 text-ink-faint">
               {cert.issuer}
               {cert.date ? ` · ${cert.date}` : ""}
             </p>

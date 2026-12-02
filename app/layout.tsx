@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -8,11 +8,10 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 
 import "./globals.css";
 
-/** One family: the width axis gives the condensed poster caps and the text face. */
-const archivo = Archivo({
+/** One family for everything, variable 400 to 900 (SPEC §3). Mapped to --font-sans in globals.css. */
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -78,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={archivo.variable}
+      className={schibsted.variable}
     >
       <body>
         <SmoothScroll />

@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 
 import Footer from "@/components/layout/Footer";
 import SubpageHeader from "@/components/layout/SubpageHeader";
+import Lens from "@/components/motion/Lens";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
 import JsonLd from "@/components/seo/JsonLd";
 import { caseStudies, caseStudyBySlug } from "@/lib/caseStudies";
+import { apps, projects } from "@/lib/content";
 import { buildCaseStudyJsonLd } from "@/lib/jsonld";
 import { shareImages, site } from "@/lib/site";
 import Link from "next/link";
@@ -52,51 +54,62 @@ function ArrowIcon() {
 }
 
 /**
- * One case study: breadcrumb, a glass header card (H1, summary, stats,
- * links), the product image, then problem / approach / architecture /
- * results as glass panels, and links on to the other studies and home.
- * Fully server-rendered so every word is in the static HTML.
+ * The print twin for a case-study picture, found by matching its source
+ * against the registry images (lib/caseStudies.ts carries no twins).
+ */
+function printFor(src: string): string | undefined {
+  return (
+    apps.find((a) => a.screen?.src === src)?.screen?.print ??
+    projects.find((p) => p.image?.src === src)?.image?.print
+  );
+}
+
+/**
+ * One case study: breadcrumb, the header (H1, summary, figures, links), the
+ * product image, then problem / approach / architecture / results as ruled
+ * sections, and links on to the other studies and home. Fully
+ * server-rendered so every word is in the static HTML.
  */
 export default async function CaseStudyPage({ params }: Props) {
   const study = caseStudyBySlug((await params).slug);
   if (!study) notFound();
   const tall = study.image && study.image.height > study.image.width;
 
+  const print = study.image ? printFor(study.image.src) : undefined;
+
   return (
     <div className="min-h-screen w-full">
       <JsonLd data={buildCaseStudyJsonLd(study)} />
       <SubpageHeader />
 
-      <main id="main" className="mx-auto max-w-[88rem] px-5 pb-24 pt-24 md:px-11 md:pt-28">
-        <nav aria-label="Breadcrumb" className="text-[0.875rem] text-ink-dim">
+      <main id="main" className="mx-auto max-w-[76rem] px-5 pb-24 pt-28 md:px-10 md:pt-32">
+        <nav aria-label="Breadcrumb" className="t-note text-ink-dim">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-signal">Home</Link>
+              <Link href="/" className="hover:text-ink">Home</Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link href="/work/" className="hover:text-signal">Case studies</Link>
+              <Link href="/work/" className="hover:text-ink">Case studies</Link>
             </li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="text-ink">{study.name}</li>
           </ol>
         </nav>
 
-        <header className="mt-6 border-t-[3px] border-ink pt-6">
-          <h1 className="display text-[clamp(2.5rem,6vw,5rem)]">{study.title}</h1>
-          <p className="mt-4 text-[1rem] font-bold">
+        <header className="mt-6 border-t border-line-bright pt-6">
+          <h1 className="t-h2 max-w-[30ch]">{study.title}</h1>
+          <p className="t-note mt-4 text-ink-faint">
             {study.org} · {study.period} · {study.role}
           </p>
-          <p className="mt-5 max-w-3xl text-pretty text-[1.0625rem] leading-[1.7] text-ink-dim">{study.summary}</p>
+          <p className="mt-5 max-w-[65ch]">{study.summary}</p>
 
           {study.stats.length ? (
-            <dl className="mt-8 grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:gap-8">
+            <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-12">
               {study.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col">
-                  <dt className="order-2 text-[0.8125rem] text-ink-faint">{stat.label}</dt>
-                  <dd className="display order-1 m-0 text-[3rem]">
-                    {stat.value}
-                  </dd>
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <dt className="t-note order-2 text-ink-faint">{stat.label}</dt>
+                  <dd className="t-figure order-1 m-0">{stat.value}</dd>
                 </div>
               ))}
             </dl>
@@ -120,32 +133,34 @@ export default async function CaseStudyPage({ params }: Props) {
           ) : null}
         </header>
 
-        <div className={`mt-8 grid gap-8 ${study.image ? (tall ? "lg:grid-cols-[minmax(0,1fr)_18rem]" : "") : ""}`}>
-          <div className="flex flex-col gap-6">
+        <div className={`mt-12 grid gap-10 ${study.image ? (tall ? "lg:grid-cols-[minmax(0,1fr)_16rem]" : "") : ""}`}>
+          <div className="flex flex-col">
             {study.image && !tall ? (
-              <figure className="border border-ink">
-                <img
+              <figure className="mb-10">
+                <Lens
                   src={study.image.src}
+                  under={print}
+                  alt={study.image.alt}
                   width={study.image.width}
                   height={study.image.height}
-                  alt={study.image.alt}
-                  decoding="async"
-                  className="block h-auto w-full"
+                  className="rounded-[10px] border border-line-bright bg-raised"
+                  imgClassName="object-cover"
+                  aspect={`${study.image.width} / ${study.image.height}`}
                 />
               </figure>
             ) : null}
 
             {study.sections.map((section) => (
-              <section key={section.heading} className="rule-row grid gap-x-9 gap-y-3 py-7 md:grid-cols-[14rem_minmax(0,1fr)]">
-                <h2 className="display text-[2rem]">{section.heading}</h2>
-                <div className="max-w-[68ch]">
+              <section key={section.heading} className="rule-row grid gap-x-10 gap-y-4 py-8 md:grid-cols-[16rem_minmax(0,1fr)]">
+                <h2 className="t-h2">{section.heading}</h2>
+                <div className="max-w-[65ch]">
                   {section.paragraphs?.map((p) => (
-                    <p key={p} className="mb-3 text-ink-dim">
+                    <p key={p} className="mb-3">
                       {p}
                     </p>
                   ))}
                   {section.bullets ? (
-                    <ul className="list-disc space-y-2 pl-5 text-ink-dim marker:text-coral">
+                    <ul className="list-disc space-y-2 pl-5 marker:text-coral">
                       {section.bullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}
@@ -155,41 +170,42 @@ export default async function CaseStudyPage({ params }: Props) {
               </section>
             ))}
 
-            <section className="rule-row grid gap-x-9 gap-y-3 py-7 md:grid-cols-[14rem_minmax(0,1fr)]">
-              <h2 className="display text-[2rem]">Stack</h2>
-              <p className="max-w-[68ch] font-semibold text-ink-dim">{study.stack.join(" / ")}</p>
+            <section className="rule-row grid gap-x-10 gap-y-4 py-8 md:grid-cols-[16rem_minmax(0,1fr)]">
+              <h2 className="t-h2">Stack</h2>
+              <p className="max-w-[65ch] text-ink-dim">{study.stack.join(" / ")}</p>
             </section>
           </div>
 
           {study.image && tall ? (
             <figure className="order-first mx-auto w-full max-w-[16rem] lg:order-none lg:sticky lg:top-24 lg:self-start">
-              <div className="phone-frame">
-                <img
-                  src={study.image.src}
-                  width={study.image.width}
-                  height={study.image.height}
-                  alt={study.image.alt}
-                  decoding="async"
-                  className="block h-auto w-full"
-                />
-              </div>
+              <Lens
+                src={study.image.src}
+                under={print}
+                alt={study.image.alt}
+                width={study.image.width}
+                height={study.image.height}
+                size={150}
+                className="rounded-[22px] border border-line-bright bg-raised"
+                imgClassName="object-cover"
+                aspect={`${study.image.width} / ${study.image.height}`}
+              />
             </figure>
           ) : null}
         </div>
 
-        <section aria-labelledby="more-work" className="mt-16">
-          <h2 id="more-work" className="display text-[2.5rem]">
+        <section aria-labelledby="more-work" className="mt-20">
+          <h2 id="more-work" className="t-h2">
             More case studies
           </h2>
           <div className="mt-6">
             <CaseStudyCards exclude={study.slug} />
           </div>
-          <p className="mt-10 text-[1rem] text-ink-dim">
-            <Link href="/" className="link-sweep font-bold text-ink">
+          <p className="mt-10">
+            <Link href="/" className="link-sweep font-semibold">
               Back to Akshay Kalapgar&apos;s homepage
             </Link>{" "}
             or{" "}
-            <Link href="/#contact" className="link-sweep font-bold text-ink">
+            <Link href="/#contact" className="link-sweep font-semibold">
               get in touch about AI agent roles
             </Link>
             .

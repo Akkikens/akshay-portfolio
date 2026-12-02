@@ -55,6 +55,8 @@ export const hero = {
     width: 597,
     height: 746,
     alt: "Akshay Kalapgar",
+    /** Print twin shown under the lens (SPEC §4), same pixel size as `src`. */
+    print: "/print/portrait-hero.webp",
   },
   /** Tight face crop for the small portrait inside the card on phones. */
   avatar: { src: "/portrait-avatar.webp", width: 240, height: 240 },
@@ -225,7 +227,8 @@ export type Project = {
   tech: string[];
   github?: string;
   live?: string;
-  image?: { src: string; width: number; height: number };
+  /** `print` is the twin the lens reveals (SPEC §4), same pixel size as `src`. */
+  image?: { src: string; width: number; height: number; print?: string };
 };
 
 export const projects: Project[] = [
@@ -237,7 +240,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Radix UI", "OpenAI", "Stripe", "Tailwind CSS"],
     github: "https://github.com/Akkikens/devdiagrams",
     live: "https://devdiagrams.app",
-    image: { src: "/devdiagrams.webp", width: 1200, height: 675 },
+    image: { src: "/devdiagrams.webp", width: 1200, height: 675, print: "/print/devdiagrams.webp" },
   },
   {
     name: "AI Chatbot Platform",
@@ -246,7 +249,7 @@ export const projects: Project[] = [
       "Advanced AI chat application built with Next.js, React, and Supabase. LangChain conversational AI, Hugging Face models for specialized NLP tasks, and OpenAI integration for intelligent responses, plus real-time analytics, conversation memory, and multi-agent orchestration.",
     tech: ["Next.js", "React", "Supabase", "LangChain", "Hugging Face", "OpenAI", "Docker"],
     github: "https://github.com/akkikens/ui-chatbot",
-    image: { src: "/screenshot.webp", width: 1200, height: 675 },
+    image: { src: "/screenshot.webp", width: 1200, height: 675, print: "/print/screenshot.webp" },
   },
   {
     name: "Advanced ML Pipeline & Agent System",
@@ -297,7 +300,8 @@ export type App = {
   platforms: string;
   icon?: { src: string; alt: string };
   /** `focus` picks which end of the tall phone capture the card crop shows. */
-  screen?: { src: string; width: number; height: number; alt: string; focus: "top" | "bottom" };
+  /** `print` is the twin the lens reveals (SPEC §4), same pixel size as `src`. */
+  screen?: { src: string; width: number; height: number; alt: string; focus: "top" | "bottom"; print?: string };
   links: AppLink[];
   credit?: string;
 };
@@ -324,6 +328,7 @@ export const apps: App[] = [
     icon: { src: "/apps/wingline-icon.webp", alt: "Wingline app icon" },
     screen: {
       src: "/apps/wingline-screen.webp",
+      print: "/print/wingline-screen.webp",
       width: 540,
       height: 1173,
       alt: "Wingline keyboard showing three reply suggestions (casual, warm and direct) under a chat",
@@ -351,6 +356,7 @@ export const apps: App[] = [
     icon: { src: "/apps/mafia-night-icon.svg", alt: "Mafia Night app icon" },
     screen: {
       src: "/apps/mafia-night-screen.webp",
+      print: "/print/mafia-night-screen.webp",
       width: 540,
       height: 1174,
       alt: "Mafia Night night phase as the Detective, with one player picked and the timer running",
@@ -377,6 +383,7 @@ export const apps: App[] = [
     icon: { src: "/apps/liftspark-icon.webp", alt: "Liftspark app icon" },
     screen: {
       src: "/apps/liftspark-screen.webp",
+      print: "/print/liftspark-screen.webp",
       width: 540,
       height: 1173,
       alt: "Liftspark workout screen with live heart rate of 152 bpm in zone 3 and a set log for barbell rows",
@@ -402,6 +409,7 @@ export const apps: App[] = [
     icon: { src: "/apps/spark-studio-icon.webp", alt: "Spark Studio app icon" },
     screen: {
       src: "/apps/spark-studio-screen.webp",
+      print: "/print/spark-studio-screen.webp",
       width: 540,
       height: 1173,
       alt: "Spark Studio create screen with a prompt, a provider and model picker showing estimated cost, and a Generate button",

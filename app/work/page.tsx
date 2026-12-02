@@ -32,17 +32,17 @@ export default function WorkIndex() {
   return (
     <div className="min-h-screen w-full">
       <SubpageHeader />
-      <main id="main" className="mx-auto max-w-[88rem] px-5 pb-24 pt-28 md:px-11 md:pt-36">
-        <h1 className="display text-[clamp(2.75rem,7vw,6rem)]">AI agent work, in detail</h1>
-        <p className="mt-6 max-w-[62ch] text-[1.125rem] leading-[1.55] text-ink-dim">
+      <main id="main" className="mx-auto max-w-[76rem] px-5 pb-24 pt-32 md:px-10 md:pt-40">
+        <h1 className="t-name">AI agent work, in detail</h1>
+        <p className="mt-6 max-w-[65ch] text-ink-dim">
           How I build agent systems that hold up in production: the problem, the approach, the
           architecture and what it changed.
         </p>
         <div className="mt-12">
           <CaseStudyCards />
         </div>
-        <p className="mt-12 text-[1rem] text-ink-dim">
-          <Link href="/" className="link-sweep font-bold text-ink">
+        <p className="mt-12">
+          <Link href="/" className="link-sweep font-semibold">
             Back to Akshay Kalapgar&apos;s homepage
           </Link>
         </p>

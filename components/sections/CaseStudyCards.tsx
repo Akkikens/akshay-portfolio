@@ -2,30 +2,35 @@ import { caseStudies } from "@/lib/caseStudies";
 import Link from "next/link";
 
 /**
- * Ruled columns linking to the /work/ case studies, used on the homepage
- * (on the ink band) and on /work/ (on paper). Colours inherit from the band
- * they sit on; a column inverts to coral on hover as one hard cut. No scroll
- * reveal: these are internal links, visible in the static HTML from the
- * first paint.
+ * Ruled columns linking to the /work/ case studies, used on the homepage and
+ * on /work/. On hover the title takes the coral underline; nothing inverts.
+ * Internal links, visible in the static HTML from the first paint.
+ * `columns` sets the breakpoint where the list splits into columns, since
+ * the homepage body column is narrower than /work/.
  */
-export default function CaseStudyCards({ exclude }: { exclude?: string }) {
+export default function CaseStudyCards({
+  exclude,
+  columns = "md",
+}: {
+  exclude?: string;
+  columns?: "md" | "xl";
+}) {
   const items = caseStudies.filter((c) => c.slug !== exclude);
+  const three = columns === "xl" ? "xl:grid-cols-3" : "md:grid-cols-3";
+  const two = columns === "xl" ? "xl:grid-cols-2" : "md:grid-cols-2";
   return (
-    <ul className={`grid gap-x-9 ${items.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    <ul className={`grid gap-x-8 ${items.length > 2 ? three : two}`}>
       {items.map((study) => (
-        <li key={study.slug} className="scrub-in border-t border-current">
-          <Link
-            href={`/work/${study.slug}/`}
-            className="group -mx-3 flex h-full flex-col gap-3 px-3 pb-7 pt-5 hover:bg-coral hover:text-on-coral focus-visible:bg-coral focus-visible:text-on-coral"
-          >
-            <span className="text-[0.9375rem] font-semibold opacity-75">
+        <li key={study.slug} className="rule-row">
+          <Link href={`/work/${study.slug}/`} className="group flex h-full flex-col gap-3 pb-8 pt-5">
+            <span className="t-note text-ink-faint">
               {study.org} · {study.period}
             </span>
-            <span className="text-[1.5rem] font-bold leading-[1.15] tracking-[-0.015em]">{study.title}</span>
-            <span className="opacity-85">{study.description}</span>
-            <span className="mt-auto pt-3 font-bold underline decoration-coral decoration-2 underline-offset-4 group-hover:decoration-on-coral">
-              Read the {study.name} case study
+            <span className="t-h3 decoration-coral decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
+              {study.title}
             </span>
+            <span className="text-ink-dim">{study.description}</span>
+            <span className="link-sweep mt-auto pt-2 font-semibold">Read the {study.name} case study</span>
           </Link>
         </li>
       ))}
