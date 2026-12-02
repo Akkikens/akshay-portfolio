@@ -13,7 +13,7 @@ export default function CaseStudyCards({ exclude }: { exclude?: string }) {
   return (
     <ul className={`grid gap-x-9 ${items.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map((study) => (
-        <li key={study.slug} className="border-t border-current">
+        <li key={study.slug} className="scrub-in border-t border-current">
           <Link
             href={`/work/${study.slug}/`}
             className="group -mx-3 flex h-full flex-col gap-3 px-3 pb-7 pt-5 hover:bg-coral hover:text-on-coral focus-visible:bg-coral focus-visible:text-on-coral"

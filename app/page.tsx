@@ -14,6 +14,8 @@ import About from "@/components/sections/About";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
+import Ticker from "@/components/motion/Ticker";
+import { about, hero } from "@/lib/content";
 
 /**
  * The Talk Bill: the bill's face (name, portrait, running order), then one
@@ -27,7 +29,10 @@ export default function Home() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        {/* Everything after the bill rides above it, so it can slide over the pinned hero. */}
+        <div className="relative z-10 bg-void">
         <StatusStrip />
+        <Ticker items={[...hero.proof, ...about.metrics.slice(1).map((m) => `${m.value} ${m.label}`)]} />
         <About />
         <Experience />
         <section aria-labelledby="case-studies-title" className="on-band bg-band py-16 text-band-ink md:py-20">
@@ -46,6 +51,7 @@ export default function Home() {
         <Testimonials />
         <Apps />
         <Contact />
+        </div>
       </main>
       <Footer />
     </div>

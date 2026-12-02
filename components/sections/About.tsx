@@ -1,4 +1,5 @@
 import Section from "@/components/ui/Section";
+import CountUp from "@/components/motion/CountUp";
 import { about, sectionById } from "@/lib/content";
 
 const aboutSection = sectionById("about");
@@ -48,7 +49,9 @@ export default function About() {
         {about.metrics.map((metric) => (
           <div key={metric.label} className="flex flex-col gap-2 border-b border-line-bright py-6 pr-4">
             <dt className="order-2 text-[0.9375rem] font-semibold text-ink-dim">{metric.label}</dt>
-            <dd className="display order-1 m-0 text-[clamp(3rem,5.4vw,4.75rem)]">{metric.value}</dd>
+            <dd className="display order-1 m-0 text-[clamp(3rem,5.4vw,4.75rem)]">
+              <CountUp value={metric.value} />
+            </dd>
           </div>
         ))}
       </dl>
