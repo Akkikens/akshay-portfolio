@@ -239,7 +239,6 @@ export const projects: Project[] = [
       "Interactive learning platform built with Next.js 15 and React, featuring comprehensive UI components from Radix UI. Integrated Supabase for authentication and real-time data management, with Stripe and Razorpay for payment processing. Includes PDF processing, AI-powered features using OpenAI, and real-time notifications, optimized with Vercel Speed Insights.",
     tech: ["Next.js", "TypeScript", "Supabase", "Radix UI", "OpenAI", "Stripe", "Tailwind CSS"],
     github: "https://github.com/Akkikens/devdiagrams",
-    live: "https://devdiagrams.app",
     image: { src: "/devdiagrams.webp", width: 1200, height: 675, print: "/print/devdiagrams.webp" },
   },
   {

@@ -29,7 +29,7 @@ Based in San Francisco, CA. M.S. in Computer Science, Clark University (GPA 3.8,
 
 ## Projects
 
-- [DevDiagrams: Interactive Learning Platform](https://devdiagrams.app) ([source](https://github.com/Akkikens/devdiagrams)): Next.js 15 learning platform with Supabase auth/data, Radix UI, OpenAI-powered features, Stripe/Razorpay payments, and PDF processing.
+- [DevDiagrams: Interactive Learning Platform](https://github.com/Akkikens/devdiagrams): Next.js 15 learning platform with Supabase auth/data, Radix UI, OpenAI-powered features, Stripe/Razorpay payments, and PDF processing.
 - [AI Chatbot Platform](https://github.com/akkikens/ui-chatbot): Advanced AI chat app built with Next.js, React, Supabase, LangChain, Hugging Face, and OpenAI, with real-time analytics and multi-agent orchestration.
 - Advanced ML Pipeline & Agent System: end-to-end ML pipeline with multi-agent orchestration for data preprocessing, PyTorch/TensorFlow training, evaluation, and deployment automation.
 - AI-Powered Career Platform: LangChain-matched, Hugging Face/OpenAI-personalized career guidance connecting Clark University students with alumni; reduced manual effort by 80%.
