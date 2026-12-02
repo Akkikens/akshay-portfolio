@@ -23,6 +23,19 @@ const HINT_TO = { x: 0.48, y: 0.27 };
 /** The hint pass runs once per page load, however many lenses ask for it. */
 let hintPlayed = false;
 
+/** The summed rotation of an element and its ancestors, in radians. */
+const turnOf = (el: HTMLElement | null) => {
+  let turn = 0;
+  for (let node = el; node && node !== document.body; node = node.parentElement) {
+    const t = getComputedStyle(node).transform;
+    if (t && t !== "none") {
+      const m = new DOMMatrixReadOnly(t);
+      turn += Math.atan2(m.b, m.a);
+    }
+  }
+  return turn;
+};
+
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -73,6 +86,7 @@ export default function Lens({
   const pointerRef = useRef({ cx: 0, cy: 0 });
   const unscrollRef = useRef<(() => void) | null>(null);
   const hintRef = useRef<{ controls?: AnimationPlaybackControls; timers: number[] }>({ timers: [] });
+  const turnRef = useRef(0);
 
   const half = size / 2;
   const x = useSpring(0, TRAIL);
@@ -175,10 +189,19 @@ export default function Lens({
     hintPlayed = true;
   };
 
-  /** A viewport point inside the picture's box (inside any border). */
+  /**
+   * A viewport point inside the picture's box (inside any border). The hero's
+   * front print is turned a little (SPEC §11.2), so the point is turned back
+   * about the box centre; for an unturned picture this is a plain offset.
+   */
   const toLocal = (el: HTMLDivElement, cx: number, cy: number) => {
     const rect = el.getBoundingClientRect();
-    return { px: cx - rect.left - el.clientLeft, py: cy - rect.top - el.clientTop };
+    const turn = -turnRef.current;
+    const dx = cx - (rect.left + rect.width / 2);
+    const dy = cy - (rect.top + rect.height / 2);
+    const lx = dx * Math.cos(turn) - dy * Math.sin(turn) + el.offsetWidth / 2;
+    const ly = dx * Math.sin(turn) + dy * Math.cos(turn) + el.offsetHeight / 2;
+    return { px: lx - el.clientLeft, py: ly - el.clientTop };
   };
   const local = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerRef.current = { cx: e.clientX, cy: e.clientY };
@@ -197,6 +220,7 @@ export default function Lens({
 
   const open = (e: React.PointerEvent<HTMLDivElement>) => {
     cancelHint();
+    turnRef.current = turnOf(e.currentTarget);
     const { px, py } = local(e);
     x.jump(px);
     y.jump(py);

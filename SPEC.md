@@ -250,6 +250,115 @@ Titles, descriptions, canonicals, JSON-LD (`components/seo/JsonLd.tsx`), `shareI
 case-study data in `lib/caseStudies.ts` and the route structure are not to change. Internal links
 use `next/link`. Text and links are always in the server HTML and never start hidden by script.
 
+## 11. v5.1 enrichment (wins wherever it conflicts with §3 to §6)
+
+The owner's verdict on v5 as first shipped: "this one is too simple". v4 was too loud and v5 too
+plain, so v5.1 keeps everything that made v5 readable (the type scale in §3, sentence case, body
+measure, coral as a mark, the lens) and adds richness in three ways only: **bigger and more
+pictures, real interactive components, and print-sheet detail**. It must not bring back all-caps
+type, text larger than the name, numbered section headers, tickers or counters.
+
+### 11.1 Sheet furniture (small crafted detail)
+
+- `components/ui/Frame.tsx`: wraps a `Lens` (or any picture). Draws four L-shaped crop marks
+  (10px arms, 1px `ink-faint`) just outside the picture's corners, and an optional caption row
+  beneath in `note` size: a frame number in tabular figures on the left (`01`, `02` … in the order
+  frames appear on the page; small, never larger than `note`) and a label on the right. Use it
+  for every `Lens` on the site.
+- A faint dot grid (`radial-gradient` dots, 1px, `line` colour, 24px pitch) as the background of
+  the hero only, fading out toward the bottom with a mask.
+- `.link-sweep` underline now draws in from the left on hover (background-size transition, 220ms)
+  instead of thickening.
+
+### 11.2 Hero
+
+- `lg+`: fills the first screen (`min-h-[100svh]`, content vertically centred, nav overlaps).
+  Columns 6fr / 6fr. Name size becomes `clamp(3rem, 7vw, 6rem)`; this is the largest text on the
+  site and the only place it is used.
+- Under the name, a hand-drawn coral underline: one inline SVG path (a loose two-pass scribble,
+  `stroke-width` 5, round caps, `coral`), spanning the name's width, drawn on load with
+  `stroke-dashoffset` over 700ms after the name appears. `aria-hidden`.
+- The portrait becomes a **stack of two prints**: the print twin as its own full frame behind
+  (rotated -4°, shifted 28px left and 18px down, 1px `line-bright` border, 8px `void` mat), and
+  the photograph in front (rotated 1.5°, same mat and border) carrying the `Lens`. Hovering the
+  stack springs the back print a further 22px out and to -7°; leaving returns it. Max height
+  `76svh`, aspect 4:5. Below `lg` the rotations halve and the back print shifts only 12px.
+- The status facts stay, as in v5.
+
+### 11.3 Filmstrip (new, between Hero and About)
+
+`components/sections/Filmstrip.tsx`: one horizontal row of every picture that has a print twin
+except the portrait (two captures, four app screens), each in a `Frame` with its `Lens`, all at
+the same height (`clamp(15rem, 34vh, 22rem)`), captures at 16:9 and screens at 9:16, 28px gaps.
+
+- `lg+` and fine pointer: the row is wider than the page and translates horizontally as the
+  section passes through the viewport (framer-motion `useScroll` with the section as target,
+  `useTransform` from 0 to `-(rowWidth - containerWidth)`, through a spring). No pinning.
+- Otherwise: a native horizontally scrollable row with `scroll-snap-type: x mandatory`, hidden
+  scrollbar, and 20px side padding.
+- Each frame's caption is the project or app name and links to its entry (`#projects` or
+  `#apps`). The section has a visually hidden h2 "Selected work, in pictures".
+- Reduced motion: the native scrollable row.
+
+### 11.4 Experience becomes a two-pane browser (`lg+`)
+
+- Left pane (18rem): the companies as a vertical ARIA tablist (company in `h3` weight at `body`
+  size, period beneath in `note`). The selected tab has a 2px coral bar on its left edge
+  (drawn with a full-height pseudo-element inside a square-cornered row) and `ink` text; others
+  are `ink-dim`. Arrow keys move selection (roving tabindex, `aria-selected`,
+  `aria-controls`). Hover does not select; click and keyboard do.
+- Right pane: the selected job's title and location in `note`, then its bullets at `body` size.
+  Switching cross-fades (150ms out, 220ms in, 8px rise). All panels are in the server HTML;
+  unselected ones are `hidden`.
+- Below `lg`: the v5 accordion, unchanged.
+
+### 11.5 Projects
+
+Each featured project is a full-width block in the body column: the capture in a `Frame` at the
+full column width (16:9), then beneath it a two-column row (`md+`) of title + stack on the left
+and description + links on the right. 96px between the two. The other four stay a two-column
+ruled list.
+
+### 11.6 Apps on the night band
+
+- The Apps section takes `tone="band"` (dark in both themes) so the phones read as lit objects.
+- A row of the four product screens, bottom-aligned, each in a `Frame` with its `Lens`, each a
+  button in an ARIA tablist. The selected one is 15rem wide with a 2px coral outline offset 6px;
+  the others are 11rem wide at 70% opacity. Selecting animates width and opacity with a spring.
+  The first app is selected initially.
+- Beneath the row, the selected app's panel: icon, name (h2 size), kind, status word and detail,
+  description, highlights, platforms, credit and links, in two columns on `lg+`. Cross-fade as in
+  §11.4. All panels are in the server HTML.
+- Below `md`: the row becomes a horizontal snap scroller of equal 11rem screens; tapping selects.
+- The concept row stays beneath, restyled for the band.
+
+### 11.7 Kind words
+
+The first testimonial is a pull quote at `lead` size spanning the body column, with a 3px coral
+rule above it. The remaining three sit beneath in a three-column ruled row at `body` size
+(one column below `lg`).
+
+### 11.8 Rhythm
+
+- Case studies sit on `raised` (the pale grey), full width, as the one tinted paper band.
+- Apps and Contact are on `band`. Everything else stays `void`.
+
+### 11.9 Motion additions
+
+- Every `Frame` enters with a scroll-scrubbed unveil where `animation-timeline: view()` is
+  supported: `clip-path: inset(0 0 100% 0)` to `inset(0)` and the picture scaling 1.08 to 1 across
+  the first 320px of entry. Finished state elsewhere.
+- Section h2s slide in 24px from the left with the same scrub over 200px.
+- Nothing else is added. Reduced motion removes all of it, the hero scribble included (it is
+  simply drawn).
+
+### 11.10 Done means, additionally
+
+- The §10 checks still pass (the grep included), and no text exceeds the hero name's size.
+- Experience tabs and Apps tabs are fully keyboard operable and announce selection.
+- The filmstrip never causes horizontal page overflow at 1440, 1024, 768 or 390 wide.
+- Both themes still pass contrast, including text on `band` and on `raised`.
+
 ## 10. Done means
 
 - `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.

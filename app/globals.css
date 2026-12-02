@@ -58,6 +58,23 @@
   }
 }
 
+/* The band is dark in both themes, so inside it every ink and status token
+   takes its dark-theme value. Utilities read var(--ink) directly (@theme
+   inline), so text-ink-faint, text-live, border-line … all follow. */
+.on-band {
+  --ink: #ffffff;
+  --ink-dim: #c3c7cd;
+  --ink-faint: #949aa3;
+  --signal: #ff7d66;
+  --signal-bright: #ff9c89;
+  --blue: #8fb4ff;
+  --ochre: #f0c062;
+  --live: #5fd47e;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-bright: rgba(255, 255, 255, 0.34);
+  --bg-raised: #17191c;
+}
+
 @theme inline {
   --color-void: var(--bg);
   --color-raised: var(--bg-raised);
@@ -147,6 +164,13 @@ h1, h2, h3 { text-wrap: balance; }
     line-height: 1;
     letter-spacing: -0.035em;
   }
+  /* The hero h1 only (SPEC §11.2): the largest text on the site. */
+  .t-name-hero {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
   .t-h2 {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 700;
@@ -195,17 +219,33 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ----------------------------- Links ----------------------------- */
 
-/* Inline link: a coral underline that thickens on hover. */
+/* Inline link: a hairline coral underline at rest, so links stay
+   identifiable in prose; on hover a 2px coral stroke draws in from the
+   left over it (SPEC §11.1). Drawn as a background so it can sweep. */
 .link-sweep {
-  text-decoration: underline;
-  text-decoration-color: var(--coral);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-thickness 150ms var(--ease-house);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--coral), var(--coral)),
+    linear-gradient(var(--coral), var(--coral));
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    0% 2px,
+    100% 1px;
+  padding-bottom: 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 220ms var(--ease-house);
 }
 .link-sweep:hover,
-.link-sweep:focus-visible {
-  text-decoration-thickness: 3px;
+.link-sweep:focus-visible,
+.group:hover .link-sweep,
+.group:focus-visible .link-sweep {
+  background-size:
+    100% 2px,
+    100% 1px;
 }
 
 /* ---------------------------- Buttons ---------------------------- */
@@ -285,6 +325,76 @@ h1, h2, h3 { text-wrap: balance; }
   clip-path: circle(0 at 50% 50%);
 }
 
+/* ------------------------- Sheet furniture ------------------------ */
+
+/* Crop marks: an L just outside each corner of a framed picture. */
+.crop-mark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: var(--ink-faint);
+  border-style: solid;
+  border-width: 0;
+}
+.crop-mark--tl { left: -6px; top: -6px; border-left-width: 1px; border-top-width: 1px; }
+.crop-mark--tr { right: -6px; top: -6px; border-right-width: 1px; border-top-width: 1px; }
+.crop-mark--bl { left: -6px; bottom: -6px; border-left-width: 1px; border-bottom-width: 1px; }
+.crop-mark--br { right: -6px; bottom: -6px; border-right-width: 1px; border-bottom-width: 1px; }
+
+/* The hero's faint dot grid, fading out toward the bottom. */
+.dot-grid {
+  background-image: radial-gradient(circle at center, var(--line) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+
+/* The hero's two prints. The photograph sits in front; its print twin lies
+   behind, offset and turned, and swings further out while the stack is
+   hovered. Half the turn and offset below lg. */
+.print-back {
+  transform: translate(-12px, 8px) rotate(-2deg);
+  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.print-front {
+  transform: rotate(0.75deg);
+}
+@media (min-width: 64rem) {
+  .print-back { transform: translate(-28px, 18px) rotate(-4deg); }
+  .print-front { transform: rotate(1.5deg); }
+}
+@media (hover: hover) {
+  .print-stack:hover .print-back { transform: translate(-34px, 22px) rotate(-5deg); }
+}
+@media (hover: hover) and (min-width: 64rem) {
+  .print-stack:hover .print-back { transform: translate(-50px, 32px) rotate(-7deg); }
+}
+
+/* Native horizontal scrollers (Filmstrip below lg, Apps below md). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab panels: the outgoing one fades for 150ms, then the incoming one
+   rises 8px and fades in over 220ms (SPEC §11.4). */
+.tab-panel {
+  transition: opacity 150ms var(--ease-house);
+}
+.tab-panel[data-leaving] {
+  opacity: 0;
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.tab-panel[data-entering] {
+  animation: panel-in 220ms var(--ease-house) both;
+}
+
 /* ---------------------------- Motion ------------------------------ */
 
 /* The hero settles in on load. CSS only, so it runs before hydration. */
@@ -299,6 +409,22 @@ h1, h2, h3 { text-wrap: balance; }
 .intro-rise { animation: rise-in 500ms var(--ease-house) calc(var(--i, 0) * 60ms) both; }
 .intro-fade { animation: fade-in 600ms var(--ease-house) both; }
 
+/* The coral scribble under the hero name draws itself once the name is in.
+   The base style is the drawn line, so without motion it is simply there. */
+@keyframes scribble-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scribble path {
+    animation: scribble-draw 700ms var(--ease-house) 580ms both;
+  }
+}
+
 @keyframes rule-draw {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -306,6 +432,22 @@ h1, h2, h3 { text-wrap: balance; }
 @keyframes entry-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
+}
+/* Frames unveil top to bottom while the picture settles from 1.08 (§11.9).
+   Only the `from` state is filled backwards: once the range is over the
+   picture box carries no clip at all, so focus and selection outlines and
+   the crop marks are never cut. */
+@keyframes frame-unveil {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes frame-settle {
+  from { scale: 1.08; }
+  to { scale: 1; }
+}
+@keyframes title-in {
+  from { translate: -24px 0; }
+  to { translate: 0 0; }
 }
 
 /* Scroll-driven, where supported: section rules draw in from the left and
@@ -324,6 +466,26 @@ h1, h2, h3 { text-wrap: balance; }
       animation: entry-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 180px;
+    }
+
+    /* The picture itself sits inside the lens's overflow box, which would
+       capture a plain view() timeline; it follows its frame's instead. */
+    .frame-pic {
+      view-timeline: --frame block;
+      animation: frame-unveil linear backwards;
+      animation-timeline: --frame;
+      animation-range: entry 0% entry 320px;
+    }
+    .frame-pic img {
+      animation: frame-settle linear both;
+      animation-timeline: --frame;
+      animation-range: entry 0% entry 320px;
+    }
+
+    .section-title {
+      animation: title-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
     }
   }
 }

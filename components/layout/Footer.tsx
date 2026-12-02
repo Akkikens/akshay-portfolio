@@ -18,7 +18,7 @@ export default function Footer() {
             © {year} {site.name}
           </p>
 
-          <a href={footer.repo} target="_blank" rel="noopener noreferrer" className="link-sweep">
+          <a href={footer.repo} target="_blank" rel="noopener noreferrer" className="link-sweep self-start md:self-auto">
             {footer.sourceLabel}
           </a>
 

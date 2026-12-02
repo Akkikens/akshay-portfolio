@@ -39,9 +39,9 @@ export default function Certifications() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Verify ${cert.name} credential`}
-                className="link-sweep row-span-2 inline-flex min-h-[44px] items-center self-center font-semibold"
+                className="row-span-2 inline-flex min-h-[44px] items-center self-center font-semibold"
               >
-                Verify
+                <span className="link-sweep">Verify</span>
               </a>
             ) : null}
 

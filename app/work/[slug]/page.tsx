@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/layout/Footer";
 import SubpageHeader from "@/components/layout/SubpageHeader";
 import Lens from "@/components/motion/Lens";
+import Frame from "@/components/ui/Frame";
 import CaseStudyCards from "@/components/sections/CaseStudyCards";
 import JsonLd from "@/components/seo/JsonLd";
 import { caseStudies, caseStudyBySlug } from "@/lib/caseStudies";
@@ -136,7 +137,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className={`mt-12 grid gap-10 ${study.image ? (tall ? "lg:grid-cols-[minmax(0,1fr)_16rem]" : "") : ""}`}>
           <div className="flex flex-col">
             {study.image && !tall ? (
-              <figure className="mb-10">
+              <Frame n={1} label={study.name} className="mb-10">
                 <Lens
                   src={study.image.src}
                   under={print}
@@ -147,7 +148,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   imgClassName="object-cover"
                   aspect={`${study.image.width} / ${study.image.height}`}
                 />
-              </figure>
+              </Frame>
             ) : null}
 
             {study.sections.map((section) => (
@@ -177,7 +178,11 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
 
           {study.image && tall ? (
-            <figure className="order-first mx-auto w-full max-w-[16rem] lg:order-none lg:sticky lg:top-24 lg:self-start">
+            <Frame
+              n={1}
+              label={study.name}
+              className="order-first mx-auto w-full max-w-[16rem] lg:order-none lg:sticky lg:top-24 lg:self-start"
+            >
               <Lens
                 src={study.image.src}
                 under={print}
@@ -189,7 +194,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 imgClassName="object-cover"
                 aspect={`${study.image.width} / ${study.image.height}`}
               />
-            </figure>
+            </Frame>
           ) : null}
         </div>
 

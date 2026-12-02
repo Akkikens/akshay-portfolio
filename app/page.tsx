@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { buildJsonLd } from "@/lib/jsonld";
 
 import Hero from "@/components/sections/Hero";
+import Filmstrip from "@/components/sections/Filmstrip";
 import Apps from "@/components/sections/Apps";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
@@ -17,8 +18,9 @@ import Section from "@/components/ui/Section";
 import { hero } from "@/lib/content";
 
 /**
- * The proof sheet: the hero with the portrait under the lens, then one
- * ruled section per registry entry on white, closing on the band with
+ * The proof sheet: the hero with its stack of prints, a filmstrip of every
+ * picture, then one ruled section per registry entry on white (the case
+ * studies on the one pale band), closing on the night band with the apps,
  * contact and the footer.
  */
 export default function Home() {
@@ -30,9 +32,10 @@ export default function Home() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Filmstrip />
         <About />
         <Experience />
-        <Section title="How the agent work was built" headingId="case-studies-title">
+        <Section title="How the agent work was built" headingId="case-studies-title" tone="raised">
           <CaseStudyCards columns="xl" />
         </Section>
         <Projects />
